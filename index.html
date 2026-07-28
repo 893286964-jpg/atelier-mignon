@@ -1,0 +1,3555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Atelier Mignon">
+<title>Atelier Mignon · 宠物制版</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   Pet Studio — 法式米色设计系统
+   参考: floralmirrorlondon.com 的优雅、留白、衬线字体风格
+   =========================================================== */
+
+:root {
+  /* 法式米色色板 — 从浅到深 */
+  --cream-50:  #FBF7F0;   /* 最浅米色 — 主背景 */
+  --cream-100: #F6EFE4;   /* 浅米色 — 次级背景 */
+  --cream-200: #EFE5D3;   /* 卡片背景 */
+  --cream-300: #E5D6BC;   /* 边框/分隔线 */
+  --cream-400: #C9B89A;   /* 次级文字 */
+  --cream-500: #A89071;   /* 强调色 */
+
+  /* 法式点缀色 */
+  --rose:       #C99B8A;   /* 玫瑰粉 — 法式浪漫点缀 */
+  --sage:       #8A9B7A;   /* 鼠尾草绿 — 自然系点缀 */
+  --dusty-blue: #7B8FA6;   /* 灰蓝 — 冷调点缀 */
+  --gold:       #B89968;   /* 暖金 — 金属质感装饰 */
+
+  /* 文字色 */
+  --text-dark:  #3A3128;   /* 深褐 — 主标题 */
+  --text-body:  #5C5043;   /* 中褐 — 正文 */
+  --text-light: #8A7D6E;   /* 浅褐 — 辅助文字 */
+
+  /* 功能色 */
+  --success: #6B8E5A;
+  --warning: #C9A961;
+  --danger:  #B5706A;
+
+  /* 字体 */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Songti SC', 'STSong', serif;
+  --font-sans: 'Nunito', 'Helvetica Neue', 'PingFang SC', sans-serif;
+  --font-mono: 'Courier New', monospace;
+
+  /* 尺寸 */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(168, 144, 113, 0.08);
+  --shadow-md: 0 4px 20px rgba(168, 144, 113, 0.12);
+  --shadow-lg: 0 8px 32px rgba(168, 144, 113, 0.18);
+}
+
+/* ===================== 基础重置 ===================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream-50);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+  /* 法式米色底纹 — 微妙的花纹叠加 */
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(201, 155, 138, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(123, 143, 166, 0.03) 0%, transparent 50%);
+}
+
+/* ===================== 排版 ===================== */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--text-dark);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+h1 { font-size: 2.2rem; line-height: 1.2; }
+h2 { font-size: 1.7rem; line-height: 1.3; }
+h3 { font-size: 1.3rem; line-height: 1.4; }
+h4 { font-size: 1.1rem; line-height: 1.5; }
+
+p { margin-bottom: 0.8em; }
+
+a {
+  color: var(--cream-500);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: var(--rose); }
+
+/* ===================== 布局容器 ===================== */
+.app-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===================== 顶部导航栏 ===================== */
+.topbar {
+  background: var(--cream-50);
+  border-bottom: 1px solid var(--cream-300);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cream-200);
+  border: 1.5px solid var(--cream-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.brand-text h1 {
+  font-size: 1.3rem;
+  margin: 0;
+  line-height: 1.1;
+}
+.brand-text .subtitle {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+}
+
+/* ===================== 按钮 ===================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--cream-400);
+  border-radius: var(--radius-sm);
+  background: var(--cream-50);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--cream-200);
+  border-color: var(--cream-500);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary {
+  background: var(--cream-400);
+  color: var(--cream-50);
+  border-color: var(--cream-400);
+}
+.btn-primary:hover {
+  background: var(--cream-500);
+  border-color: var(--cream-500);
+}
+.btn-rose {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+}
+.btn-rose:hover {
+  background: #b88a78;
+  border-color: #b88a78;
+}
+.btn-sm { padding: 6px 14px; font-size: 0.78rem; }
+.btn-lg { padding: 14px 32px; font-size: 0.95rem; }
+
+/* ===================== 卡片 ===================== */
+.card {
+  background: var(--cream-50);
+  border: 1px solid var(--cream-300);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+.card-elevated {
+  background: var(--cream-50);
+  border: 1px solid var(--cream-300);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ===================== 输入控件 ===================== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  color: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.input-group .hint {
+  font-size: 0.72rem;
+  color: var(--text-light);
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  background: var(--cream-50);
+  border: 1.5px solid var(--cream-300);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  transition: border-color 0.2s;
+  width: 100%;
+}
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--cream-500);
+  box-shadow: 0 0 0 3px rgba(168, 144, 113, 0.12);
+}
+
+/* 带单位的输入 */
+.input-with-unit {
+  position: relative;
+}
+.input-with-unit input { padding-right: 36px; }
+.input-with-unit .unit {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+/* ===================== 步骤指示器 ===================== */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 32px 0;
+  flex-wrap: wrap;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.step.active { color: var(--text-dark); }
+.step.done { color: var(--sage); }
+
+.step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--cream-100);
+  border: 1.5px solid var(--cream-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-family: var(--font-serif);
+  transition: all 0.25s;
+}
+.step.active .step-num {
+  background: var(--cream-400);
+  color: var(--cream-50);
+  border-color: var(--cream-500);
+}
+.step.done .step-num {
+  background: var(--sage);
+  color: #fff;
+  border-color: var(--sage);
+}
+.step-line {
+  width: 40px;
+  height: 1.5px;
+  background: var(--cream-300);
+  margin: 0 8px;
+}
+
+/* ===================== 纸样分类网格 ===================== */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.category-card {
+  background: var(--cream-50);
+  border: 1.5px solid var(--cream-300);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.category-card:hover {
+  border-color: var(--cream-500);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.category-card.selected {
+  border-color: var(--rose);
+  background: var(--cream-100);
+  box-shadow: 0 0 0 3px rgba(201, 155, 138, 0.15);
+}
+
+.category-card .cat-icon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.category-card h4 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+.category-card .cat-desc {
+  font-size: 0.76rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+/* ===================== SVG纸样预览区 ===================== */
+.pattern-preview {
+  background: var(--cream-50);
+  border: 1px solid var(--cream-300);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.pattern-svg-container {
+  width: 100%;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.pattern-svg-container svg {
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--cream-300);
+}
+
+/* 纸样标注样式 */
+.pattern-svg-container .cut-line {
+  stroke: var(--text-dark);
+  stroke-width: 1.8;
+  fill: none;
+}
+.pattern-svg-container .fold-line {
+  stroke: var(--cream-500);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+  fill: none;
+}
+.pattern-svg-container .seam-line {
+  stroke: var(--dusty-blue);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2;
+  fill: none;
+}
+.pattern-svg-container .grain-line {
+  stroke: var(--sage);
+  stroke-width: 1;
+  stroke-dasharray: none;
+  fill: none;
+}
+.pattern-svg-container .label-text {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: var(--text-body);
+}
+.pattern-svg-container .dim-text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--cream-500);
+}
+.pattern-svg-container .title-text {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  fill: var(--text-dark);
+  font-weight: 600;
+}
+
+/* ===================== 配色主题卡片 ===================== */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.theme-card {
+  background: var(--cream-50);
+  border: 1.5px solid var(--cream-300);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.theme-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.theme-card.selected {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(201, 155, 138, 0.15);
+}
+
+.theme-preview {
+  height: 120px;
+  display: flex;
+}
+.theme-preview .swatch {
+  flex: 1;
+  position: relative;
+}
+.theme-preview .swatch .swatch-label {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.25);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.theme-info {
+  padding: 12px 14px;
+}
+.theme-info h5 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  margin-bottom: 2px;
+  color: var(--text-dark);
+}
+.theme-info .theme-desc {
+  font-size: 0.72rem;
+  color: var(--text-light);
+}
+
+/* ===================== 面料列表 ===================== */
+.fabric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fabric-item {
+  display: flex;
+  gap: 14px;
+  background: var(--cream-50);
+  border: 1px solid var(--cream-300);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  transition: all 0.2s;
+}
+.fabric-item:hover {
+  border-color: var(--cream-400);
+  box-shadow: var(--shadow-sm);
+}
+
+.fabric-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--cream-100);
+  flex-shrink: 0;
+}
+
+.fabric-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fabric-detail .name {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+.fabric-detail .meta {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fabric-detail .meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fabric-detail .price {
+  color: var(--rose);
+  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.fabric-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ===================== 用料计算结果 ===================== */
+.calc-result {
+  background: var(--cream-100);
+  border: 1px solid var(--cream-300);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--cream-300);
+  font-size: 0.9rem;
+}
+.calc-row:last-child { border-bottom: none; }
+.calc-row .label { color: var(--text-body); }
+.calc-row .value {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-family: var(--font-mono);
+}
+.calc-total {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--cream-400);
+}
+.calc-total .label {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--text-dark);
+}
+.calc-total .value {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--rose);
+  font-weight: 700;
+}
+
+/* ===================== 教程链接列表 ===================== */
+.tutorial-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.tutorial-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: var(--cream-50);
+  border: 1px solid var(--cream-300);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s;
+}
+.tutorial-item:hover {
+  border-color: var(--cream-500);
+  background: var(--cream-100);
+}
+
+.tutorial-thumb {
+  width: 64px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--cream-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.tutorial-info .t-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+.tutorial-info .t-platform {
+  font-size: 0.7rem;
+  color: var(--text-light);
+}
+
+/* ===================== 分区标题 ===================== */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0 18px;
+}
+.section-title .ornament {
+  flex: 0 0 24px;
+  height: 1px;
+  background: var(--cream-400);
+}
+.section-title h2 {
+  margin: 0;
+  position: relative;
+}
+.section-title .num {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--cream-500);
+  margin-right: 6px;
+}
+
+/* ===================== 空状态 ===================== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+.empty-state .emoji {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+/* ===================== 标签 ===================== */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.tag-rose { background: rgba(201, 155, 138, 0.18); color: var(--rose); }
+.tag-sage { background: rgba(138, 155, 122, 0.18); color: var(--sage); }
+.tag-blue { background: rgba(123, 143, 166, 0.18); color: var(--dusty-blue); }
+.tag-gold { background: rgba(184, 153, 104, 0.18); color: var(--gold); }
+
+/* ===================== 工具行 ===================== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.toolbar .spacer { flex: 1; }
+
+/* ===================== 响应式 ===================== */
+@media (max-width: 768px) {
+  .app-container { padding: 0 14px; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  .category-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .stepper { display: none; }
+  .stepper-mobile { display: flex; }
+}
+
+/* ===================== 打印样式 — A3/A4 1:1输出 ===================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  @page A3 {
+    size: A3;
+    margin: 12mm;
+  }
+  body { background: #fff !important; }
+  .topbar, .stepper, .toolbar, .no-print { display: none !important; }
+  .pattern-preview {
+    border: none;
+    padding: 0;
+    box-shadow: none;
+  }
+  .pattern-svg-container svg {
+    page-break-inside: avoid;
+  }
+}
+
+/* ===================== 法式装饰花纹 ===================== */
+.fleur-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px 0;
+  color: var(--cream-400);
+}
+.fleur-divider .line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--cream-400), transparent);
+  width: 120px;
+}
+.fleur-divider .ornament {
+  font-size: 1.2rem;
+  font-family: var(--font-serif);
+}
+
+/* ===========================================================
+   移动端APP增强样式
+   =========================================================== */
+
+/* 安全区域适配（刘海屏/底部Home条） */
+@supports (padding: env(safe-area-inset-top)) {
+  .topbar {
+    padding-top: calc(16px + env(safe-area-inset-top));
+  }
+  .app-container {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+}
+
+/* 隐藏顶部栏在APP中（全屏体验） */
+body.native-app .topbar {
+  display: none;
+}
+body.native-app .app-container {
+  padding-top: calc(20px + env(safe-area-inset-top));
+}
+
+/* 底部Tab栏 */
+.bottom-tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(251, 247, 240, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--cream-300);
+  display: flex;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 200;
+}
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  color: var(--text-light);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.tab-item.active { color: var(--cream-500); }
+.tab-item .tab-icon { font-size: 1.4rem; }
+
+/* 悬浮按钮（FAB） */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 16px rgba(201, 155, 138, 0.4);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 150;
+  transition: transform 0.2s;
+}
+.fab:active { transform: scale(0.92); }
+
+/* 宠物档案卡片 */
+.pet-profile-card {
+  display: flex;
+  gap: 14px;
+  background: var(--cream-50);
+  border: 1.5px solid var(--cream-300);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 12px;
+  position: relative;
+  transition: all 0.2s;
+}
+.pet-profile-card:active { transform: scale(0.98); }
+.pet-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--cream-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+  border: 2px solid var(--cream-300);
+  overflow: hidden;
+}
+.pet-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pet-info { flex: 1; }
+.pet-info .pet-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+.pet-info .pet-breed {
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+.pet-info .pet-sizes {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+.pet-info .pet-sizes span {
+  background: var(--cream-100);
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: var(--text-body);
+}
+.pet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* 相机量体界面 */
+.camera-view {
+  position: relative;
+  width: 100%;
+  background: #000;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 3/4;
+}
+.camera-view video, .camera-view canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.camera-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+}
+.camera-guide {
+  position: absolute;
+  border: 2px dashed rgba(255,255,255,0.6);
+  border-radius: 8px;
+}
+.camera-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+.shutter-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--rose);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.shutter-btn:active { transform: scale(0.9); }
+
+.measure-result {
+  background: var(--cream-100);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: 14px;
+}
+.measure-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px dashed var(--cream-300);
+}
+.measure-row:last-child { border: none; }
+.measure-row .val {
+  font-family: var(--font-mono);
+  color: var(--rose);
+  font-weight: 600;
+}
+
+/* 模态弹层 */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(58, 49, 40, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-sheet {
+  background: var(--cream-50);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  animation: slideUp 0.3s ease-out;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.modal-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--cream-400);
+  border-radius: 2px;
+  margin: 0 auto 16px;
+}
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* Toast 提示 */
+.toast {
+  position: fixed;
+  top: calc(80px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(58, 49, 40, 0.92);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 0.85rem;
+  z-index: 400;
+  animation: fadeIn 0.3s;
+  white-space: nowrap;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* 移动端响应式优化 */
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  h1 { font-size: 1.4rem; }
+  h2 { font-size: 1.2rem; }
+  .app-container { padding: 0 14px 100px; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .category-card { padding: 16px 10px; }
+  .category-card .cat-icon { font-size: 2.2rem; }
+  .stepper { display: none; }
+  .input-group { margin-bottom: 12px; }
+  .card, .card-elevated { padding: 16px; }
+  .theme-grid { grid-template-columns: repeat(2, 1fr); }
+  .fabric-item { flex-direction: column; }
+  .fabric-thumb { width: 100%; height: 100px; }
+  .tutorial-list { grid-template-columns: 1fr; }
+  .btn { padding: 12px 20px; font-size: 0.9rem; }
+  .btn-lg { padding: 14px 28px; }
+  .toolbar { flex-wrap: wrap; }
+  .toolbar .spacer { flex: 1 1 100%; height: 0; }
+  .pattern-svg-container svg { max-width: 100% !important; }
+}
+
+</style>
+
+<!-- jsPDF 用于PDF导出 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="native-app">
+
+<div class="app-container">
+
+  <!-- ===================== 移动端顶栏 ===================== -->
+  <div class="mobile-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-mark" style="width:36px;height:36px;font-size:18px;">🐾</div>
+      <div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;color:var(--text-dark);font-weight:600;line-height:1.1;">Atelier Mignon</div>
+        <div style="font-size:0.6rem;color:var(--text-light);letter-spacing:0.1em;text-transform:uppercase;">宠物制版工作台</div>
+      </div>
+    </div>
+    <select id="paperSize" style="width:auto;padding:4px 10px;font-size:0.72rem;">
+      <option value="A4">A4</option>
+      <option value="A3" selected>A3</option>
+    </select>
+  </div>
+
+  <!-- ===================== 页面: 工作台 (7步流程) ===================== -->
+  <div id="page-studio">
+
+    <div class="section-title" style="margin-top:10px;">
+      <span class="ornament"></span>
+      <h2><span class="num">01</span>选择纸样</h2>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-sm cat-filter active" data-cat="all" onclick="filterCategory('all')">全部</button>
+      <button class="btn btn-sm cat-filter" data-cat="clothing" onclick="filterCategory('clothing')">服装</button>
+      <button class="btn btn-sm cat-filter" data-cat="accessory" onclick="filterCategory('accessory')">配饰</button>
+      <button class="btn btn-sm cat-filter" data-cat="harness" onclick="filterCategory('harness')">胸背</button>
+      <button class="btn btn-sm cat-filter" data-cat="toy" onclick="filterCategory('toy')">玩具</button>
+      <button class="btn btn-sm cat-filter" data-cat="bed" onclick="filterCategory('bed')">窝垫</button>
+      <button class="btn btn-sm cat-filter" data-cat="carrier" onclick="filterCategory('carrier')">外出包</button>
+    </div>
+
+    <div class="category-grid" id="patternGrid"></div>
+
+    <!-- 步骤2: 量尺寸 -->
+    <div id="section-measure" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">02</span>输入尺寸</h2>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button class="btn btn-sm" style="flex:1;" onclick="openCameraMeasure()">📸 相机量体</button>
+          <select id="sizePreset" onchange="applySizePreset()" style="width:auto;padding:6px 10px;font-size:0.78rem;flex:1;">
+            <option value="">选参考体型</option>
+            <option value="extra_small">迷你 N18 C30 B22</option>
+            <option value="small">小型 N24 C38 B28</option>
+            <option value="medium">中型 N30 C46 B34</option>
+            <option value="large">大型 N38 C56 B42</option>
+            <option value="extra_large">巨型 N50 C72 B52</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="input-group">
+            <label>领围 Neck</label>
+            <div class="input-with-unit">
+              <input type="number" id="neckSize" placeholder="24" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>胸围 Chest</label>
+            <div class="input-with-unit">
+              <input type="number" id="chestSize" placeholder="38" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>背长 Back</label>
+            <div class="input-with-unit">
+              <input type="number" id="backSize" placeholder="28" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>件数</label>
+            <div class="input-with-unit">
+              <input type="number" id="quantity" value="1" min="1">
+              <span class="unit">件</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-rose btn-lg" style="width:100%;margin-top:10px;" onclick="generateAndProceed()">生成纸样 →</button>
+
+        <div id="saveToProfileBtn" style="margin-top:10px;display:none;">
+          <button class="btn btn-sm" style="width:100%;" onclick="saveMeasureToProfile()">💾 保存到宠物档案</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤3: 看纸样 -->
+    <div id="section-preview" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">03</span>纸样预览</h2>
+      </div>
+      <div id="patternMeta" style="font-family:var(--font-serif);color:var(--text-dark);font-size:0.95rem;margin-bottom:10px;"></div>
+      <div class="pattern-preview">
+        <div class="pattern-svg-container" id="patternSvg"></div>
+        <div id="patternLegend" style="margin-top:10px;font-size:0.72rem;color:var(--text-light);text-align:center;"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn btn-sm" style="flex:1;" onclick="exportPDF()">📄 导出PDF</button>
+        <button class="btn btn-sm" style="flex:1;" onclick="sharePattern()">📤 分享</button>
+        <button class="btn btn-sm" style="flex:1;" onclick="downloadPatternSvg()">💾 SVG</button>
+      </div>
+    </div>
+
+    <!-- 步骤4: 选配色 -->
+    <div id="section-theme" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">04</span>配色主题</h2>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+      <div id="renderPreviewWrap" style="display:none;">
+        <div class="section-title">
+          <span class="ornament"></span>
+          <h2><span class="num">✦</span>效果图</h2>
+        </div>
+        <div class="card" style="text-align:center;padding:14px;">
+          <div id="renderPreview"></div>
+          <div id="renderNote" style="margin-top:10px;font-size:0.72rem;color:var(--text-light);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤5: 选面料 -->
+    <div id="section-fabric" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">05</span>面料辅料</h2>
+      </div>
+      <div class="toolbar">
+        <label style="font-size:0.78rem;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="showAllFabrics" onchange="renderFabricList()" style="width:auto;">
+          显示全部
+        </label>
+      </div>
+      <div class="fabric-list" id="fabricList"></div>
+    </div>
+
+    <!-- 步骤6: 算用料 -->
+    <div id="section-calc" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">06</span>采购清单</h2>
+      </div>
+      <div class="card-elevated">
+        <div id="materialCalc"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;">
+          <a id="buyFabricBtn" class="btn btn-rose" target="_blank" href="#" style="flex:1;text-decoration:none;text-align:center;">🛒 下单</a>
+          <button class="btn" style="flex:1;" onclick="shareMaterialList()">📤 分享清单</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤7: 看教程 -->
+    <div id="section-tutorial" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">07</span>工艺教程</h2>
+      </div>
+      <div class="tutorial-list" id="tutorialList"></div>
+    </div>
+  </div>
+
+  <!-- ===================== 页面: 宠物档案 ===================== -->
+  <div id="page-pets" style="display:none;">
+    <div class="section-title" style="margin-top:10px;">
+      <span class="ornament"></span>
+      <h2>🐾 我的宠物</h2>
+    </div>
+    <div id="petList"></div>
+    <div style="text-align:center;margin-top:20px;">
+      <button class="btn btn-rose" onclick="openPetEditor()">＋ 添加宠物</button>
+    </div>
+  </div>
+
+  <!-- ===================== 页面: 设置/关于 ===================== -->
+  <div id="page-about" style="display:none;">
+    <div class="section-title" style="margin-top:10px;">
+      <span class="ornament"></span>
+      <h2>关于工作台</h2>
+    </div>
+    <div class="card-elevated">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div class="brand-mark" style="width:64px;height:64px;font-size:32px;margin:0 auto 12px;">🐾</div>
+        <h2 style="font-family:var(--font-serif);">Atelier Mignon</h2>
+        <p style="font-size:0.78rem;color:var(--text-light);">宠物用品制版工作台 · v1.0</p>
+      </div>
+      <div style="font-size:0.85rem;line-height:1.8;color:var(--text-body);">
+        <p>参数化SVG纸样引擎，根据宠物领围/胸围/背长自动生成1:1可打印纸样。</p>
+        <p>包含7种纸样、5个配色主题、面料采购链接、用料计算、工艺教程。</p>
+        <p style="color:var(--text-light);font-size:0.78rem;">面料与教程链接来自淘宝/1688/B站/抖音等公开平台。</p>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--cream-300);">
+        <div style="font-size:0.82rem;color:var(--text-body);margin-bottom:10px;font-weight:600;">数据管理</div>
+        <button class="btn btn-sm" style="width:100%;margin-bottom:8px;" onclick="exportAppData()">📤 导出我的数据</button>
+        <button class="btn btn-sm" style="width:100%;color:var(--danger);" onclick="clearAppData()">🗑️ 清除所有数据</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:100px;"></div>
+</div>
+
+<!-- ===================== 底部Tab栏 ===================== -->
+<div class="bottom-tabs">
+  <div class="tab-item active" onclick="switchTab('studio')">
+    <span class="tab-icon">✂️</span><span>制版</span>
+  </div>
+  <div class="tab-item" onclick="switchTab('pets')">
+    <span class="tab-icon">🐾</span><span>宠物</span>
+  </div>
+  <div class="tab-item" onclick="switchTab('about')">
+    <span class="tab-icon">⚙️</span><span>设置</span>
+  </div>
+</div>
+
+<!-- ===================== 模态弹层容器 ===================== -->
+<div id="modalContainer"></div>
+
+<!-- ===================== 脚本 ===================== -->
+<script>
+/* ===========================================================
+   Pet Studio — 参数化纸样生成引擎
+   坐标单位: 1 SVG单位 = 1mm (1:1 输出)
+   设计原则: 输入宠物真实尺寸 → 输出可打印纸样
+   =========================================================== */
+
+// ============ 尺寸默认值参考表（cm） ============
+// 数据来源：常见宠物尺寸参考
+const PET_SIZE_REF = {
+  extra_small: { name: '迷你（猫/吉娃娃）', neck: 18, chest: 30, back: 22 },
+  small:       { name: '小型（泰迪/博美）',  neck: 24, chest: 38, back: 28 },
+  medium:      { name: '中型（柯基/比熊）',  neck: 30, chest: 46, back: 34 },
+  large:       { name: '大型（柴犬/边牧）',  neck: 38, chest: 56, back: 42 },
+  extra_large: { name: '巨型（金毛/拉布拉多）', neck: 50, chest: 72, back: 52 },
+};
+
+// ============ 缝份标准 ============
+const SEAM_ALLOWANCE = 1; // 1cm 缝份（宠物服装通用标准）
+
+// ============ A3/A4 纸张规格 (mm) ============
+const PAGE_SIZE = {
+  A4: { w: 210, h: 297, name: 'A4' },
+  A3: { w: 297, h: 420, name: 'A3' },
+};
+
+/* ===========================================================
+   纸样绘制工具函数
+   =========================================================== */
+
+// 生成 SVG 字符串包装
+function svgWrap(widthMm, heightMm, bodyContent) {
+  // 加 20mm 边距给标注
+  const pad = 20;
+  const w = widthMm + pad * 2;
+  const h = heightMm + pad * 2;
+  const viewBox = `0 0 ${w} ${h}`;
+  return `<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" style="max-width:${w * 0.7}px;" width="${w * 0.7}">
+    <!-- 米色底纹 -->
+    <rect x="0" y="0" width="${w}" height="${h}" fill="#FBF7F0"/>
+    <g transform="translate(${pad}, ${pad})">
+      ${bodyContent}
+    </g>
+  </svg>`;
+}
+
+// 矩形纸样部件
+function drawRect(x, y, w, h, opts = {}) {
+  const cls = opts.lineType || 'cut-line';
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${cls}"/>`;
+}
+
+// 多边形
+function drawPoly(points, opts = {}) {
+  const cls = opts.lineType || 'cut-line';
+  const pts = points.map(p => `${p[0]},${p[1]}`).join(' ');
+  return `<polygon points="${pts}" class="${cls}"/>`;
+}
+
+// 路径
+function drawPath(d, opts = {}) {
+  const cls = opts.lineType || 'cut-line';
+  return `<path d="${d}" class="${cls}"/>`;
+}
+
+// 弧线（贝塞尔）
+function drawCurve(points, opts = {}) {
+  // points: [{x,y}, ...]
+  const cls = opts.lineType || 'cut-line';
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const p = points[i];
+    const next = points[i + 1];
+    d += ` Q ${p.x} ${p.y} ${(p.x + next.x) / 2} ${(p.y + next.y) / 2}`;
+  }
+  d += ` T ${points[points.length - 1].x} ${points[points.length - 1].y}`;
+  return `<path d="${d}" class="${cls}" fill="none"/>`;
+}
+
+// 标注线（带箭头）
+function drawDimLine(x1, y1, x2, y2, label, opts = {}) {
+  const offset = opts.offset || 8;
+  const isHorizontal = Math.abs(y2 - y1) < Math.abs(x2 - x1);
+  let line = '';
+  let text = '';
+  if (isHorizontal) {
+    const ly = Math.max(y1, y2) + offset;
+    line = `<line x1="${x1}" y1="${ly}" x2="${x2}" y2="${ly}" class="dim-text" stroke="#A89071" stroke-width="0.4"/>
+            <line x1="${x1}" y1="${ly - 2}" x2="${x1}" y2="${ly + 2}" class="dim-text" stroke="#A89071" stroke-width="0.4"/>
+            <line x1="${x2}" y1="${ly - 2}" x2="${x2}" y2="${ly + 2}" class="dim-text" stroke="#A89071" stroke-width="0.4"/>`;
+    text = `<text x="${(x1 + x2) / 2}" y="${ly - 1}" class="dim-text" text-anchor="middle">${label}</text>`;
+  } else {
+    const lx = Math.max(x1, x2) + offset;
+    line = `<line x1="${lx}" y1="${y1}" x2="${lx}" y2="${y2}" class="dim-text" stroke="#A89071" stroke-width="0.4"/>
+            <line x1="${lx - 2}" y1="${y1}" x2="${lx + 2}" y2="${y1}" class="dim-text" stroke="#A89071" stroke-width="0.4"/>
+            <line x1="${lx - 2}" y1="${y2}" x2="${lx + 2}" y2="${y2}" class="dim-text" stroke="#A89071" stroke-width="0.4"/>`;
+    text = `<text x="${lx + 1}" y="${(y1 + y2) / 2}" class="dim-text" text-anchor="start" transform="rotate(90 ${lx + 1} ${(y1 + y2) / 2})">${label}</text>`;
+  }
+  return line + text;
+}
+
+// 文字标注
+function drawLabel(x, y, text, opts = {}) {
+  const cls = opts.type === 'title' ? 'title-text' : 'label-text';
+  const anchor = opts.anchor || 'middle';
+  return `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${text}</text>`;
+}
+
+// 经纬纱线方向
+function drawGrainLine(x, y, length, opts = {}) {
+  const vertical = opts.vertical !== false;
+  if (vertical) {
+    return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + length}" class="grain-line"/>
+            <polygon points="${x - 3},${y + 2} ${x + 3},${y + 2} ${x},${y - 3}" fill="#8A9B7A"/>
+            <polygon points="${x - 3},${y + length - 2} ${x + 3},${y + length - 2} ${x},${y + length + 3}" fill="#8A9B7A"/>`;
+  } else {
+    return `<line x1="${x}" y1="${y}" x2="${x + length}" y2="${y}" class="grain-line"/>
+            <polygon points="${x + 2},${y - 3} ${x + 2},${y + 3} ${x - 3},${y}" fill="#8A9B7A"/>
+            <polygon points="${x + length - 2},${y - 3} ${x + length - 2},${y + 3} ${x + length + 3},${y}" fill="#8A9B7A"/>`;
+  }
+}
+
+// 缝份虚线
+function drawSeamAllowance(points, offset) {
+  // 简化：在每个直角段画偏移虚线
+  // 实际生产中缝份是固定的SEAM_ALLOWANCE
+  return ''; // 复杂曲线缝份留待后续优化
+}
+
+/* ===========================================================
+   纸样定义库
+   每个纸样函数: (measurements) => { svg, info }
+   measurements: { neck, chest, back, ... }
+   =========================================================== */
+
+const PATTERN_LIBRARY = {
+
+  /* ============ 1. 宠物口水巾 Bib ============ */
+  bib: {
+    id: 'bib',
+    name: '宠物口水巾',
+    category: 'accessory',
+    icon: '🎀',
+    description: '防脏护颈，适合进食/外出佩戴',
+    defaultTheme: 'sage',
+    requiredMeasurements: ['neck'],
+    optionalMeasurements: ['chest'],
+    estimate: (m) => ({ fabric: 0.25, lining: 0.25, interfacing: 0.2 }),
+    accessories: ['魔术贴 1对', '包边条 1米'],
+    generate: function(m) {
+      const neck = m.neck || 24;
+      const chest = m.chest || neck * 1.6;
+      // 颈口半径
+      const neckRadius = neck / (2 * Math.PI) * 10; // mm, 转换
+      const r = neckRadius;
+      // 口水巾主体梯形
+      const topW = neck * 0.6 * 10; // 上宽 mm
+      const botW = chest * 0.5 * 10; // 下宽 mm
+      const height = (neck * 0.9) * 10; // 高 mm
+      // 调整为合理范围
+      const W = Math.max(topW, 80);
+      const B = Math.max(botW, 140);
+      const H = Math.max(height, 100);
+      // 颈口下凹弧
+      const dip = r * 1.5;
+
+      const cx = B / 2;
+      const svgBody = `
+        <!-- 主体梯形 -->
+        ${drawPoly([
+          [cx - W/2, 0],
+          [cx + W/2, 0],
+          [B, H],
+          [0, H]
+        ])}
+        <!-- 颈口凹陷弧 -->
+        ${drawPath(`M ${cx - W/2 + 5} 0 Q ${cx} ${dip} ${cx + W/2 - 5} 0`, { lineType: 'cut-line' })}
+        <!-- 标注 -->
+        ${drawDimLine(cx - W/2, -8, cx + W/2, -8, `颈口宽 ${(W/10).toFixed(1)}cm`)}
+        ${drawDimLine(0, H, B, H, `下摆宽 ${(B/10).toFixed(1)}cm`, { offset: 8 })}
+        ${drawLabel(cx, H/2, '口水巾主体')}
+        ${drawGrainLine(cx, 10, H - 20, { vertical: true })}
+        ${drawLabel(cx, H + 12, '注：对折裁剪，颈口处加2cm缝份', { type: 'label' })}
+      `;
+      const totalW = B;
+      const totalH = H + 30;
+      return { svg: svgWrap(totalW, totalH, svgBody), info: { w: totalW, h: totalH } };
+    }
+  },
+
+  /* ============ 2. 宠物遮阳帽 Sun Hat ============ */
+  hat: {
+    id: 'hat',
+    name: '宠物遮阳帽',
+    category: 'accessory',
+    icon: '👒',
+    description: '防晒遮阳，可调松紧',
+    defaultTheme: 'cream',
+    requiredMeasurements: ['neck'],
+    optionalMeasurements: [],
+    estimate: (m) => ({ fabric: 0.3, interfacing: 0.2 }),
+    accessories: ['松紧带 0.3米', '帽檐包边条 1米'],
+    generate: function(m) {
+      const neck = m.neck || 24;
+      // 帽顶直径约为头围/π
+      const headR = (neck / (2 * Math.PI)) * 10; // mm
+      const R = Math.max(headR * 1.1, 40);
+      // 帽檐外径
+      const brimR = R * 2.2;
+      const cx = brimR + 20;
+      const cy = brimR + 20;
+
+      // 帽顶圆 + 帽檐圆环
+      const svgBody = `
+        <!-- 帽檐外圆 -->
+        <circle cx="${cx}" cy="${cy}" r="${brimR}" class="cut-line"/>
+        <!-- 帽顶位置（内圆） -->
+        <circle cx="${cx}" cy="${cy}" r="${R}" class="cut-line"/>
+        <!-- 帽顶曲面对折辅助线 -->
+        <circle cx="${cx}" cy="${cy}" r="${R * 0.95}" class="fold-line"/>
+        <!-- 经纬纱线（从中心放射） -->
+        ${drawGrainLine(cx, 5, brimR * 2 - 10, { vertical: true })}
+        ${drawLabel(cx, -8, '帽檐 (圆环)', { type: 'title' })}
+        ${drawDimLine(cx, 0, cx + brimR, 0, `外径 ${(brimR * 2 / 10).toFixed(1)}cm`)}
+        ${drawDimLine(cx, 0, cx + R, 0, `帽顶径 ${(R * 2 / 10).toFixed(1)}cm`)}
+      `;
+      // 帽顶部分（半球展开用四片三角)
+      const triH = R * 1.2; // 三角形高
+      const triW = R * 0.95; // 底边宽
+      const svgTop = `
+        <!-- 帽顶1/4片 (裁4片) -->
+        ${drawPoly([
+          [0, 0],
+          [triW, 0],
+          [triW/2, triH]
+        ])}
+        <!-- 对折中线 -->
+        ${drawPath(`M ${triW/2} 0 L ${triW/2} ${triH}`, { lineType: 'fold-line' })}
+        ${drawLabel(triW/2, -8, '帽顶1/4片 ×4', { type: 'title' })}
+        ${drawDimLine(0, 0, triW, 0, `底 ${(triW/10).toFixed(1)}cm`)}
+        ${drawGrainLine(triW/2, 5, triH - 10, { vertical: true })}
+      `;
+      const fullSvg = svgBody + '<br>' + svgWrap(triW, triH + 20, svgTop);
+      return { svg: fullSvg, info: { w: brimR * 2 + 40, h: brimR * 2 + 40 } };
+    }
+  },
+
+  /* ============ 3. 宠物胸背 Harness ============ */
+  harness: {
+    id: 'harness',
+    name: '宠物胸背',
+    category: 'harness',
+    icon: '🐕',
+    description: 'H型胸背带，可调节',
+    defaultTheme: 'rose',
+    requiredMeasurements: ['neck', 'chest'],
+    optionalMeasurements: ['back'],
+    estimate: (m) => ({ fabric: 0.4, webbing: 1.5 }),
+    accessories: ['D环 1个', '调节扣 2个', '插扣 1对', '织带 1.5米'],
+    generate: function(m) {
+      const neck = m.neck || 24;
+      const chest = m.chest || 38;
+      const back = m.back || 28;
+      // 颈围带
+      const neckBand = neck * 10; // mm
+      // 胸围带
+      const chestBand = chest * 10;
+      // 背长连接
+      const backLen = back * 10;
+
+      // 绘制带宽标准 25mm
+      const bandW = 25;
+      const pad = 20;
+
+      // 颈带
+      const svgNeck = `
+        ${drawRect(0, 0, neckBand, bandW)}
+        ${drawLabel(neckBand/2, -8, `颈带 ${(neck).toFixed(1)}cm`, { type: 'title' })}
+        ${drawGrainLine(neckBand/2, 5, neckBand - 10, { vertical: false })}
+      `;
+      // 胸带
+      const svgChest = `
+        ${drawRect(0, 0, chestBand, bandW)}
+        ${drawLabel(chestBand/2, -8, `胸带 ${(chest).toFixed(1)}cm`, { type: 'title' })}
+        ${drawGrainLine(chestBand/2, 5, chestBand - 10, { vertical: false })}
+      `;
+      // 背长连接片
+      const svgBack = `
+        ${drawRect(0, 0, bandW, backLen)}
+        ${drawLabel(bandW/2, -8, `背连接片 ${(back).toFixed(1)}cm`, { type: 'title' })}
+        ${drawGrainLine(bandW/2, 5, backLen - 10, { vertical: true })}
+      `;
+      // 组合
+      const fullSvg = `
+        ${svgWrap(neckBand, bandW + 30, svgNeck)}
+        <div style="height:16px"></div>
+        ${svgWrap(chestBand, bandW + 30, svgChest)}
+        <div style="height:16px"></div>
+        ${svgWrap(bandW, backLen + 30, svgBack)}
+      `;
+      return { svg: fullSvg, info: { w: Math.max(neckBand, chestBand), h: (bandW + 30) * 3 + backLen } };
+    }
+  },
+
+  /* ============ 4. 宠物上衣 Top ============ */
+  top: {
+    id: 'top',
+    name: '宠物上衣',
+    category: 'clothing',
+    icon: '👕',
+    description: '基础款前开襟上衣',
+    defaultTheme: 'woody',
+    requiredMeasurements: ['neck', 'chest', 'back'],
+    optionalMeasurements: [],
+    estimate: (m) => ({ fabric: 0.6, lining: 0.4, interfacing: 0.2 }),
+    accessories: ['魔术贴 2对', '包边条 2米', '纽扣 4颗 (可选)'],
+    generate: function(m) {
+      const neck = m.neck || 24;
+      const chest = m.chest || 38;
+      const back = m.back || 28;
+
+      // 后片: 胸围/4 + 缝份，背长 + 缝份
+      const halfChest = (chest / 4) * 10 + SEAM_ALLOWANCE * 10; // mm
+      const backLen = back * 10 + SEAM_ALLOWANCE * 10 * 2; // mm
+
+      // 前片（分左右两片，前开襟）
+      const frontHalfW = halfChest * 0.9; // 略窄
+      const frontH = backLen * 0.95;
+
+      // 袖片（简化为方形袖）
+      const sleeveW = (neck * 0.7) * 10; // 袖口周长/2
+      const sleeveH = (chest * 0.25) * 10; // 袖深
+
+      // 后片
+      const svgBackPiece = `
+        <!-- 后片 -->
+        ${drawPoly([
+          [0, 0],                                    // 左上
+          [halfChest * 2, 0],                         // 右上
+          [halfChest * 2 + 10, backLen * 0.2],       // 右袖窿
+          [halfChest * 2, backLen * 0.4],             // 右腰
+          [halfChest * 2, backLen],                   // 右下
+          [0, backLen],                               // 左下
+          [0, backLen * 0.4],                         // 左腰
+          [-10, backLen * 0.2],                       // 左袖窿
+        ])}
+        <!-- 颈口弧 -->
+        ${drawPath(`M 10 0 Q ${halfChest} -10 ${halfChest * 2 - 10} 0`, { lineType: 'cut-line' })}
+        ${drawLabel(halfChest, -10, '后片 ×1 对折', { type: 'title' })}
+        ${drawDimLine(0, backLen + 8, halfChest * 2, backLen + 8, `胸/4×2 ${(halfChest * 2 / 10).toFixed(1)}cm`)}
+        ${drawGrainLine(halfChest, 10, backLen - 20, { vertical: true })}
+      `;
+
+      // 前片左
+      const svgFrontLeft = `
+        <!-- 前片左 -->
+        ${drawPoly([
+          [0, 0],
+          [frontHalfW, 0],
+          [frontHalfW, frontH * 0.4],
+          [frontHalfW, frontH],
+          [0, frontH],
+        ])}
+        <!-- 颈口 -->
+        ${drawPath(`M 5 0 Q ${frontHalfW/2} -8 ${frontHalfW - 5} 0`, { lineType: 'cut-line' })}
+        ${drawLabel(frontHalfW/2, -10, '前片左 ×1', { type: 'title' })}
+        ${drawGrainLine(frontHalfW/2, 5, frontH - 10, { vertical: true })}
+      `;
+
+      // 袖片
+      const svgSleeve = `
+        ${drawRect(0, 0, sleeveW, sleeveH)}
+        ${drawPath(`M 0 0 Q ${sleeveW/2} -8 ${sleeveW} 0`, { lineType: 'cut-line' })}
+        ${drawLabel(sleeveW/2, -10, '袖片 ×2', { type: 'title' })}
+        ${drawGrainLine(sleeveW/2, 5, sleeveH - 10, { vertical: true })}
+      `;
+
+      const fullSvg = `
+        ${svgWrap(halfChest * 2 + 20, backLen + 30, svgBackPiece)}
+        <div style="height:14px"></div>
+        ${svgWrap(frontHalfW + 20, frontH + 30, svgFrontLeft)}
+        <div style="height:14px"></div>
+        ${svgWrap(sleeveW + 20, sleeveH + 30, svgSleeve)}
+      `;
+      return { svg: fullSvg, info: { w: halfChest * 2 + 40, h: backLen + frontH + sleeveH + 90 } };
+    }
+  },
+
+  /* ============ 5. 拉绳玩具 Pull Toy ============ */
+  pulltoy: {
+    id: 'pulltoy',
+    name: '拉绳玩具',
+    category: 'toy',
+    icon: '🧶',
+    description: '编织拉绳，洁齿互动',
+    defaultTheme: 'sage',
+    requiredMeasurements: [],
+    optionalMeasurements: [],
+    fixedSize: { length: 30, diameter: 3 },
+    estimate: () => ({ rope: 2.5 }),
+    accessories: [],
+    generate: function(m) {
+      // 不需要宠物尺寸，标准长度
+      const L = 300; // mm 长
+      const D = 30;  // mm 直径
+      const strands = 4; // 4股编
+
+      const svgBody = `
+        <!-- 拉绳示意（4股编织） -->
+        ${drawRect(0, 0, L, D, { lineType: 'cut-line' })}
+        <!-- 编织纹路示意 -->
+        ${[...Array(8)].map((_, i) => {
+          const x = i * (L / 8);
+          return `<line x1="${x}" y1="0" x2="${x + L/16}" y2="${D}" class="fold-line" stroke="#A89071" stroke-width="0.5"/>
+                  <line x1="${x + L/16}" y1="0" x2="${x + L/8}" y2="${D}" class="fold-line" stroke="#A89071" stroke-width="0.5"/>`;
+        }).join('')}
+        <!-- 两端打结示意 -->
+        <circle cx="0" cy="${D/2}" r="${D/2 + 5}" class="cut-line" fill="#F6EFE4"/>
+        <circle cx="${L}" cy="${D/2}" r="${D/2 + 5}" class="cut-line" fill="#F6EFE4"/>
+        ${drawLabel(L/2, -8, `拉绳玩具 标准30cm ×4股`, { type: 'title' })}
+        ${drawGrainLine(L/2, 5, D - 10, { vertical: true })}
+        ${drawLabel(L/2, D + 12, '注：使用棉绳/聚酯绳，按图打结两端', { type: 'label' })}
+      `;
+      return { svg: svgWrap(L + 40, D + 40, svgBody), info: { w: L + 40, h: D + 40 } };
+    }
+  },
+
+  /* ============ 6. 宠物窝 Bed ============ */
+  bed: {
+    id: 'bed',
+    name: '宠物窝垫',
+    category: 'bed',
+    icon: '🛏️',
+    description: '圆形软垫，可拆洗',
+    defaultTheme: 'cream',
+    requiredMeasurements: ['back'],
+    optionalMeasurements: [],
+    estimate: (m) => ({ fabric: 1.2, lining: 1.2, filling: 0.5 }),
+    accessories: ['拉链 1条 40cm', '填充棉 500g'],
+    generate: function(m) {
+      const back = m.back || 28;
+      // 窝直径 = 背长 × 2.5
+      const dia = back * 2.5 * 10; // mm
+      const R = dia / 2;
+      const cx = R + 20, cy = R + 20;
+
+      const svgBody = `
+        <!-- 外圆（布料裁剪） -->
+        <circle cx="${cx}" cy="${cy}" r="${R}" class="cut-line"/>
+        <!-- 内圆（缝合线） -->
+        <circle cx="${cx}" cy="${cy}" r="${R * 0.85}" class="seam-line"/>
+        <!-- 中心点 -->
+        <circle cx="${cx}" cy="${cy}" r="2" fill="#A89071"/>
+        ${drawLabel(cx, -8, `窝垫 直径${(dia/10).toFixed(1)}cm`, { type: 'title' })}
+        ${drawDimLine(cx, cy, cx + R, cy, `半径 ${(R/10).toFixed(1)}cm`)}
+        ${drawGrainLine(cx, cy - R + 10, R * 2 - 20, { vertical: true })}
+        ${drawLabel(cx, cy + R + 12, '注：裁2片（上下表布）+ 1片填充棉', { type: 'label' })}
+      `;
+      return { svg: svgWrap(dia + 40, dia + 40, svgBody), info: { w: dia + 40, h: dia + 40 } };
+    }
+  },
+
+  /* ============ 7. 宠物包 Carrier ============ */
+  carrier: {
+    id: 'carrier',
+    name: '宠物外出包',
+    category: 'carrier',
+    icon: '👜',
+    description: '简易托特式外出包',
+    defaultTheme: 'cream',
+    requiredMeasurements: ['back'],
+    optionalMeasurements: ['chest'],
+    estimate: (m) => ({ fabric: 1.0, lining: 0.8, interfacing: 0.5 }),
+    accessories: ['拉链 1条 60cm', '织带 2米', 'D环 2个', '调节扣 2个'],
+    generate: function(m) {
+      const back = m.back || 28;
+      const chest = m.chest || back * 1.5;
+      // 包尺寸 = 背长 × 1.4（高）, 宽 = 胸围 × 0.4, 深 = 背长 × 0.6
+      const H = back * 1.4 * 10; // mm
+      const W = chest * 0.4 * 10;
+      const D = back * 0.6 * 10;
+
+      // 包身展开（前后片+侧片+底片）
+      // 简化为前后2片 + 侧围1片
+      const svgFront = `
+        ${drawRect(0, 0, W, H)}
+        ${drawLabel(W/2, -8, `前/后片 ×2 ${(W/10).toFixed(1)}×${(H/10).toFixed(1)}cm`, { type: 'title' })}
+        ${drawGrainLine(W/2, 5, H - 10, { vertical: true })}
+        <!-- 拉链位置 -->
+        ${drawPath(`M 5 5 L ${W - 5} 5`, { lineType: 'seam-line' })}
+      `;
+      // 侧围（长条，宽=W×2+D×2，高=H）
+      const sideLen = W * 2 + D * 2;
+      const svgSide = `
+        ${drawRect(0, 0, sideLen, H)}
+        ${drawLabel(sideLen/2, -8, `侧围 ×1 ${(sideLen/10).toFixed(1)}cm`, { type: 'title' })}
+        <!-- 折痕 -->
+        ${drawPath(`M ${W} 0 L ${W} ${H}`, { lineType: 'fold-line' })}
+        ${drawPath(`M ${W + D} 0 L ${W + D} ${H}`, { lineType: 'fold-line' })}
+        ${drawPath(`M ${2*W + D} 0 L ${2*W + D} ${H}`, { lineType: 'fold-line' })}
+        ${drawGrainLine(sideLen/2, 5, H - 10, { vertical: true })}
+      `;
+      // 提手
+      const handleLen = 300; // 30cm
+      const handleW = 40;    // 4cm
+      const svgHandle = `
+        ${drawRect(0, 0, handleLen, handleW)}
+        ${drawLabel(handleLen/2, -8, '提手 ×2', { type: 'title' })}
+        ${drawGrainLine(handleLen/2, 5, handleW - 10, { vertical: true })}
+      `;
+
+      const fullSvg = `
+        ${svgWrap(W + 20, H + 30, svgFront)}
+        <div style="height:14px"></div>
+        ${svgWrap(sideLen + 20, H + 30, svgSide)}
+        <div style="height:14px"></div>
+        ${svgWrap(handleLen + 20, handleW + 30, svgHandle)}
+      `;
+      return { svg: fullSvg, info: { w: sideLen + 40, h: H * 3 + 90 } };
+    }
+  },
+
+};
+
+/* ===========================================================
+   纸样选择与生成主控
+   =========================================================== */
+function getPatternById(id) {
+  return PATTERN_LIBRARY[id];
+}
+
+function listPatterns(category = null) {
+  return Object.values(PATTERN_LIBRARY).filter(p => {
+    if (!category || category === 'all') return true;
+    return p.category === category;
+  });
+}
+
+function generatePattern(patternId, measurements) {
+  const pattern = PATTERN_LIBRARY[patternId];
+  if (!pattern) return { error: '纸样未找到' };
+  return pattern.generate(measurements);
+}
+
+</script>
+<script>
+/* ===========================================================
+   Pet Studio — 配色主题库与效果图生成
+   每个主题: { id, name, desc, colors[], preview_colors[] }
+   =========================================================== */
+
+const THEME_LIBRARY = [
+  {
+    id: 'woody',
+    name: '胡迪牛仔',
+    desc: '致敬《玩具总动员》胡迪 — 红黄格子+牛仔靛蓝',
+    colors: ['#B5706A', '#C9A961', '#7B8FA6', '#EFE5D3'],
+    preview_colors: {
+      body:    '#B5706A',  // 红格子衫主体
+      accent:  '#C9A961',  // 黄色星星/装饰
+      trim:    '#7B8FA6',  // 牛仔靛蓝
+      lining:  '#EFE5D3',  // 米色里布
+    },
+    recommended_fabrics: ['denim-red-check', 'denim-yellow-check', 'denim-blue'],
+    render_render_pattern: '格子',
+    bg: 'linear-gradient(135deg, #B5706A 0%, #C9A961 50%, #7B8FA6 100%)',
+  },
+  {
+    id: 'cream',
+    name: '法式米白',
+    desc: '法式优雅 — 米白+暖金边框+玫瑰粉点缀',
+    colors: ['#FBF7F0', '#E5D6BC', '#C99B8A', '#B89968'],
+    preview_colors: {
+      body:    '#FBF7F0',
+      accent:  '#C99B8A',
+      trim:    '#B89968',
+      lining:  '#F6EFE4',
+    },
+    recommended_fabrics: ['cotton-linen', 'fleece-cream', 'canvas-natural'],
+    render_pattern: '纯色',
+    bg: 'linear-gradient(135deg, #FBF7F0 0%, #E5D6BC 60%, #C99B8A 100%)',
+  },
+  {
+    id: 'rose',
+    name: '玫瑰花园',
+    desc: '玫瑰粉+鼠尾草绿，复古浪漫',
+    colors: ['#C99B8A', '#8A9B7A', '#E5D6BC', '#FBF7F0'],
+    preview_colors: {
+      body:    '#C99B8A',
+      accent:  '#8A9B7A',
+      trim:    '#A89071',
+      lining:  '#FBF7F0',
+    },
+    recommended_fabrics: ['fleece-rose', 'cotton-print-1'],
+    render_pattern: '碎花',
+    bg: 'linear-gradient(135deg, #C99B8A 0%, #8A9B7A 100%)',
+  },
+  {
+    id: 'sage',
+    name: '鼠尾草田园',
+    desc: '鼠尾草绿+米色，自然质朴',
+    colors: ['#8A9B7A', '#E5D6BC', '#C9B89A', '#FBF7F0'],
+    preview_colors: {
+      body:    '#8A9B7A',
+      accent:  '#C9B89A',
+      trim:    '#A89071',
+      lining:  '#FBF7F0',
+    },
+    recommended_fabrics: ['fleece-sage', 'cotton-linen'],
+    render_pattern: '纯色',
+    bg: 'linear-gradient(135deg, #8A9B7A 0%, #E5D6BC 100%)',
+  },
+  {
+    id: 'dusty-blue',
+    name: '灰蓝海岸',
+    desc: '灰蓝+米色+暖金，地中海法式',
+    colors: ['#7B8FA6', '#FBF7F0', '#B89968', '#E5D6BC'],
+    preview_colors: {
+      body:    '#7B8FA6',
+      accent:  '#B89968',
+      trim:    '#E5D6BC',
+      lining:  '#FBF7F0',
+    },
+    recommended_fabrics: ['denim-blue', 'canvas-blue', 'cotton-linen'],
+    render_pattern: '纯色',
+    bg: 'linear-gradient(135deg, #7B8FA6 0%, #FBF7F0 50%, #B89968 100%)',
+  },
+];
+
+/* ===========================================================
+   效果图生成
+   根据纸样类型 + 主题，生成宠物穿/佩戴的彩色效果图（SVG示意）
+   =========================================================== */
+
+// 通用：宠物轮廓侧视图（简化）
+function renderPetSideView(theme, patternId) {
+  const c = theme.preview_colors;
+  const w = 320, h = 240;
+  // 通用宠物侧影：头 + 身 + 4腿 + 尾
+  let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;border-radius:12px;background:#FBF7F0;">`;
+
+  // 背景装饰
+  svg += `<rect x="0" y="0" width="${w}" height="${h}" fill="#FBF7F0"/>`;
+  // 法式花纹背景
+  for (let i = 0; i < 12; i++) {
+    svg += `<circle cx="${Math.random() * w}" cy="${Math.random() * h}" r="${3 + Math.random() * 5}" fill="${c.lining}" opacity="0.4"/>`;
+  }
+
+  // 地面阴影
+  svg += `<ellipse cx="${w/2}" cy="${h - 20}" rx="${w * 0.35}" ry="8" fill="#A89071" opacity="0.18"/>`;
+
+  // === 宠物身体（侧视图） ===
+  // 4条腿
+  svg += `<rect x="${w/2 - 50}" y="${h - 70}" width="14" height="50" fill="${c.lining}" stroke="${c.trim}" stroke-width="1.5" rx="3"/>`;
+  svg += `<rect x="${w/2 - 25}" y="${h - 70}" width="14" height="50" fill="${c.lining}" stroke="${c.trim}" stroke-width="1.5" rx="3"/>`;
+  svg += `<rect x="${w/2 + 15}" y="${h - 70}" width="14" height="50" fill="${c.lining}" stroke="${c.trim}" stroke-width="1.5" rx="3"/>`;
+  svg += `<rect x="${w/2 + 40}" y="${h - 70}" width="14" height="50" fill="${c.lining}" stroke="${c.trim}" stroke-width="1.5" rx="3"/>`;
+
+  // 身体（椭圆）
+  svg += `<ellipse cx="${w/2}" cy="${h - 90}" rx="70" ry="35" fill="${c.lining}" stroke="${c.trim}" stroke-width="1.8"/>`;
+
+  // === 应用纸样配色 ===
+  if (patternId === 'top') {
+    // 上衣：覆盖身体上半部分
+    svg += `<path d="M ${w/2 - 65} ${h - 110} Q ${w/2 - 70} ${h - 100} ${w/2 - 65} ${h - 85} L ${w/2 + 65} ${h - 85} Q ${w/2 + 70} ${h - 100} ${w/2 + 65} ${h - 110} Z" fill="${c.body}" stroke="${c.trim}" stroke-width="1.5"/>`;
+    // 装饰（条纹/格子）
+    if (theme.render_pattern === '格子') {
+      // 胡迪风：画格子纹路
+      for (let i = -3; i <= 3; i++) {
+        const x = w/2 + i * 18;
+        svg += `<line x1="${x}" y1="${h - 110}" x2="${x - 5}" y2="${h - 85}" stroke="${c.accent}" stroke-width="1" opacity="0.6"/>`;
+      }
+      svg += `<line x1="${w/2 - 65}" y1="${h - 100}" x2="${w/2 + 65}" y2="${h - 100}" stroke="${c.accent}" stroke-width="1" opacity="0.6"/>`;
+    } else if (theme.render_pattern === '碎花') {
+      // 玫瑰花园：小花点缀
+      for (let i = 0; i < 5; i++) {
+        const fx = w/2 - 50 + i * 22;
+        const fy = h - 100 + (i % 2) * 8;
+        svg += `<circle cx="${fx}" cy="${fy}" r="3" fill="${c.accent}" opacity="0.7"/>`;
+        svg += `<circle cx="${fx}" cy="${fy - 4}" r="2" fill="${c.accent}" opacity="0.5"/>`;
+      }
+    }
+    // 胡迪特色：星星徽章
+    if (theme.id === 'woody') {
+      const sx = w/2 + 25, sy = h - 100;
+      svg += `<polygon points="${sx},${sy - 8} ${sx + 2.5},${sy - 2} ${sx + 8},${sy - 2} ${sx + 4},${sy + 1} ${sx + 6},${sy + 7} ${sx},${sy + 3} ${sx - 6},${sy + 7} ${sx - 4},${sy + 1} ${sx - 8},${sy - 2} ${sx - 2.5},${sy - 2}" fill="#EFE5D3" stroke="#B89968" stroke-width="0.8"/>`;
+    }
+    // 领口装饰
+    svg += `<path d="M ${w/2 - 30} ${h - 110} Q ${w/2} ${h - 120} ${w/2 + 30} ${h - 110}" fill="none" stroke="${c.trim}" stroke-width="2"/>`;
+  } else if (patternId === 'bib') {
+    // 口水巾：颈下方小梯形
+    svg += `<polygon points="${w/2 - 18},${h - 115} ${w/2 + 18},${h - 115} ${w/2 + 25},${h - 95} ${w/2 - 25},${h - 95}" fill="${c.body}" stroke="${c.trim}" stroke-width="1.5"/>`;
+    // 系带
+    svg += `<path d="M ${w/2 - 18} ${h - 115} Q ${w/2 - 30} ${h - 125} ${w/2 - 40} ${h - 120}" fill="none" stroke="${c.trim}" stroke-width="1.5"/>`;
+    svg += `<path d="M ${w/2 + 18} ${h - 115} Q ${w/2 + 30} ${h - 125} ${w/2 + 40} ${h - 120}" fill="none" stroke="${c.trim}" stroke-width="1.5"/>`;
+    // 装饰花纹
+    if (theme.render_pattern === '碎花') {
+      svg += `<circle cx="${w/2}" cy="${h - 105}" r="2" fill="${c.accent}"/>`;
+      svg += `<circle cx="${w/2 - 8}" cy="${h - 100}" r="1.5" fill="${c.accent}"/>`;
+      svg += `<circle cx="${w/2 + 8}" cy="${h - 100}" r="1.5" fill="${c.accent}"/>`;
+    }
+  } else if (patternId === 'hat') {
+    // 帽子：头顶半圆+帽檐
+    const hx = w/2 - 35, hy = h - 130;
+    svg += `<path d="M ${hx} ${hy} Q ${w/2 - 15} ${hy - 35} ${w/2 + 5} ${hy} Z" fill="${c.body}" stroke="${c.trim}" stroke-width="1.5"/>`;
+    svg += `<ellipse cx="${w/2 - 15}" cy="${hy + 2}" rx="32" ry="5" fill="${c.accent}" stroke="${c.trim}" stroke-width="1"/>`;
+    // 胡迪特色：警长徽章
+    if (theme.id === 'woody') {
+      svg += `<polygon points="${w/2 - 22},${hy - 8} ${w/2 - 18},${hy - 2} ${w/2 - 12},${hy - 2} ${w/2 - 16},${hy + 1} ${w/2 - 14},${hy + 6} ${w/2 - 19},${hy + 3} ${w/2 - 24},${hy + 6} ${w/2 - 22},${hy + 1} ${w/2 - 28},${hy - 2} ${w/2 - 22},${hy - 2}" fill="#EFE5D3"/>`;
+    }
+  } else if (patternId === 'harness') {
+    // 胸背：H型带子
+    svg += `<path d="M ${w/2 - 55} ${h - 120} Q ${w/2 - 60} ${h - 90} ${w/2 - 55} ${h - 75}" fill="none" stroke="${c.body}" stroke-width="8" stroke-linecap="round"/>`;
+    svg += `<path d="M ${w/2 + 55} ${h - 120} Q ${w/2 + 60} ${h - 90} ${w/2 + 55} ${h - 75}" fill="none" stroke="${c.body}" stroke-width="8" stroke-linecap="round"/>`;
+    svg += `<line x1="${w/2 - 55}" y1="${h - 100}" x2="${w/2 + 55}" y2="${h - 100}" stroke="${c.body}" stroke-width="8" stroke-linecap="round"/>`;
+    // D环
+    svg += `<circle cx="${w/2}" cy="${h - 100}" r="6" fill="none" stroke="${c.accent}" stroke-width="2"/>`;
+  } else if (patternId === 'bed') {
+    // 窝垫：圆盘
+    svg += `<ellipse cx="${w/2}" cy="${h - 60}" rx="${w * 0.35}" ry="22" fill="${c.body}" stroke="${c.trim}" stroke-width="2"/>`;
+    svg += `<ellipse cx="${w/2}" cy="${h - 65}" rx="${w * 0.3}" ry="16" fill="${c.lining}"/>`;
+    // 宠物坐在窝里
+    svg += `<ellipse cx="${w/2}" cy="${h - 80}" rx="35" ry="22" fill="${c.accent}" opacity="0.8" stroke="${c.trim}" stroke-width="1"/>`;
+  } else if (patternId === 'carrier') {
+    // 外出包：长方形带提手
+    const bx = w/2 - 50, by = h - 120;
+    svg += `<rect x="${bx}" y="${by}" width="100" height="55" rx="6" fill="${c.body}" stroke="${c.trim}" stroke-width="2"/>`;
+    svg += `<path d="M ${bx + 15} ${by} Q ${bx + 50} ${by - 25} ${bx + 85} ${by}" fill="none" stroke="${c.trim}" stroke-width="2"/>`;
+    // 拉链
+    svg += `<line x1="${bx + 5}" y1="${by + 10}" x2="${bx + 95}" y2="${by + 10}" stroke="${c.accent}" stroke-width="1" stroke-dasharray="3 2"/>`;
+  } else if (patternId === 'pulltoy') {
+    // 拉绳玩具：长条形
+    const tx = w/2 - 80, ty = h - 110;
+    svg += `<rect x="${tx}" y="${ty}" width="160" height="14" rx="7" fill="${c.body}" stroke="${c.trim}" stroke-width="1.5"/>`;
+    // 两端打结
+    svg += `<circle cx="${tx}" cy="${ty + 7}" r="10" fill="${c.accent}" stroke="${c.trim}" stroke-width="1.5"/>`;
+    svg += `<circle cx="${tx + 160}" cy="${ty + 7}" r="10" fill="${c.accent}" stroke="${c.trim}" stroke-width="1.5"/>`;
+    // 编织纹路
+    for (let i = 0; i < 8; i++) {
+      const x = tx + 15 + i * 18;
+      svg += `<line x1="${x}" y1="${ty}" x2="${x + 9}" y2="${ty + 14}" stroke="${c.trim}" stroke-width="0.8" opacity="0.6"/>`;
+    }
+  }
+
+  // 头
+  svg += `<circle cx="${w/2 - 75}" cy="${h - 110}" r="28" fill="${c.lining}" stroke="${c.trim}" stroke-width="1.8"/>`;
+  // 耳朵
+  svg += `<ellipse cx="${w/2 - 92}" cy="${h - 130}" rx="8" ry="20" fill="${c.accent}" stroke="${c.trim}" stroke-width="1.5" transform="rotate(-15 ${w/2 - 92} ${h - 130})"/>`;
+  // 眼睛
+  svg += `<circle cx="${w/2 - 78}" cy="${h - 116}" r="3" fill="#3A3128"/>`;
+  // 鼻子
+  svg += `<ellipse cx="${w/2 - 96}" cy="${h - 108}" rx="4" ry="3" fill="#3A3128"/>`;
+  // 嘴
+  svg += `<path d="M ${w/2 - 95} ${h - 105} Q ${w/2 - 88} ${h - 100} ${w/2 - 82} ${h - 105}" fill="none" stroke="#3A3128" stroke-width="1"/>`;
+
+  // 尾巴
+  svg += `<path d="M ${w/2 + 65} ${h - 95} Q ${w/2 + 90} ${h - 110} ${w/2 + 95} ${h - 90}" fill="none" stroke="${c.trim}" stroke-width="6" stroke-linecap="round"/>`;
+
+  // 主题标签
+  svg += `<text x="${w - 10}" y="20" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="14" fill="#5C5043" font-style="italic">${theme.name}</text>`;
+
+  svg += `</svg>`;
+  return svg;
+}
+
+// 主题预览色块
+function renderThemeSwatches(theme) {
+  return theme.colors.map((c, i) => {
+    const labels = ['主体', '点缀', '边饰', '里布'];
+    return `<div class="swatch" style="background:${c};">
+      <span class="swatch-label">${labels[i] || '色' + (i+1)}</span>
+    </div>`;
+  }).join('');
+}
+
+</script>
+<script>
+/* ===========================================================
+   Pet Studio — 用料计算器
+   输入: 纸样规格、件数、面料幅宽
+   输出: 需要采购的米数 + 辅料清单
+   =========================================================== */
+
+/**
+ * 计算采购米数
+ * @param {Object} patternEstimate - 纸样预估值，如 { fabric: 0.6, lining: 0.4, interfacing: 0.2 }
+ * @param {number} quantity - 件数
+ * @param {number} fabricWidth - 面料实际幅宽cm（来自数据库）
+ * @param {number} standardWidth - 标准参考幅宽（默认150cm）
+ * @returns {Object} { totalMeters, breakdown }
+ */
+function calculateFabric(patternEstimate, quantity, fabricWidth, standardWidth = 150) {
+  const breakdown = {};
+  let totalMeters = 0;
+
+  for (const [key, value] of Object.entries(patternEstimate)) {
+    // 单件用量按幅宽比例调整：窄幅多耗料
+    const widthRatio = standardWidth / (fabricWidth || standardWidth);
+    const perItemMeters = value * widthRatio;
+    const subTotal = perItemMeters * quantity;
+    // 加 8% 损耗（裁剪损耗+预缩水）
+    const withWaste = subTotal * 1.08;
+    // 向上取整到 0.1 米
+    const rounded = Math.ceil(withWaste * 10) / 10;
+    breakdown[key] = {
+      perItem: perItemMeters.toFixed(2),
+      subTotal: subTotal.toFixed(2),
+      withWaste: withWaste.toFixed(2),
+      rounded: rounded.toFixed(1),
+      widthRatio: widthRatio.toFixed(2),
+    };
+    totalMeters += rounded;
+  }
+
+  return {
+    totalMeters: totalMeters.toFixed(1),
+    breakdown,
+  };
+}
+
+/**
+ * 计算辅料清单
+ * @param {Array} accessoriesList - 纸样所需辅料列表（字符串描述）
+ * @param {number} quantity - 件数
+ * @returns {Array} 辅料清单
+ */
+function calculateAccessories(accessoriesList, quantity) {
+  return accessoriesList.map(desc => {
+    // 尝试从辅料库匹配
+    const matched = getAccessoryByName(desc.split(' ')[0]) || {};
+    // 解析数量
+    const qtyMatch = desc.match(/(\d+)/);
+    const perItemQty = qtyMatch ? parseInt(qtyMatch[1]) : 1;
+    const totalQty = perItemQty * quantity;
+    return {
+      name: desc,
+      matched_name: matched.name || desc,
+      per_item_qty: perItemQty,
+      total_qty: totalQty,
+      unit_price: matched.price || 0,
+      total_price: ((matched.price || 0) * totalQty / perItemQty).toFixed(2),
+      url: matched.url || '#',
+    };
+  });
+}
+
+/**
+ * 完整用料计算
+ */
+function calculateFullMaterials(patternId, measurements, quantity, fabricId) {
+  const pattern = PATTERN_LIBRARY[patternId];
+  if (!pattern) return { error: '纸样未找到' };
+
+  const estimate = pattern.estimate(measurements);
+  const fabric = FABRIC_DB.find(f => f.id === fabricId) || FABRIC_DB[0];
+
+  const fabricCalc = calculateFabric(estimate, quantity, fabric.width_cm);
+  const accessoryCalc = calculateAccessories(pattern.accessories || [], quantity);
+
+  // 总价估算
+  const fabricCost = parseFloat(fabricCalc.totalMeters) * fabric.price_yuan_per_m;
+  const accessoryCost = accessoryCalc.reduce((sum, a) => sum + parseFloat(a.total_price || 0), 0);
+  const totalCost = fabricCost + accessoryCost;
+
+  return {
+    pattern_name: pattern.name,
+    quantity,
+    fabric: {
+      name: fabric.name,
+      width_cm: fabric.width_cm,
+      price_per_m: fabric.price_yuan_per_m,
+      total_meters: fabricCalc.totalMeters,
+      breakdown: fabricCalc.breakdown,
+      subtotal: fabricCost.toFixed(2),
+      url: fabric.url,
+    },
+    accessories: accessoryCalc,
+    accessory_subtotal: accessoryCost.toFixed(2),
+    grand_total: totalCost.toFixed(2),
+  };
+}
+
+/**
+ * 生成可打印用料清单 HTML
+ */
+function renderMaterialList(calc) {
+  if (calc.error) return `<div class="empty-state"><div class="emoji">⚠️</div>${calc.error}</div>`;
+
+  let html = `<div class="calc-result">`;
+
+  // 主面料
+  html += `<div class="calc-row">
+    <span class="label">主面料：${calc.fabric.name}</span>
+    <span class="value">${calc.fabric.total_meters} 米</span>
+  </div>`;
+  html += `<div class="calc-row">
+    <span class="label" style="font-size:0.8rem;color:var(--text-light);">幅宽 ${calc.fabric.width_cm}cm，单价 ¥${calc.fabric.price_per_m}/米</span>
+    <span class="value" style="font-size:0.85rem;">¥${calc.fabric.subtotal}</span>
+  </div>`;
+
+  // 用量分解
+  for (const [part, detail] of Object.entries(calc.fabric.breakdown)) {
+    const partName = { fabric: '表布', lining: '里布', interfacing: '黏合衬', filling: '填充棉', rope: '棉绳', webbing: '织带' }[part] || part;
+    html += `<div class="calc-row" style="font-size:0.78rem;color:var(--text-light);">
+      <span class="label">　${partName}（单件${detail.perItem}米 × ${calc.quantity}件 × 损耗8%）</span>
+      <span class="value">${detail.rounded} 米</span>
+    </div>`;
+  }
+
+  // 辅料
+  if (calc.accessories.length > 0) {
+    html += `<div style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--cream-300);">
+      <div style="font-family:var(--font-serif);font-size:0.9rem;color:var(--text-dark);margin-bottom:6px;">辅料清单</div>`;
+    calc.accessories.forEach(a => {
+      html += `<div class="calc-row" style="font-size:0.82rem;">
+        <span class="label">${a.matched_name} ×${a.total_qty}</span>
+        <span class="value">¥${a.total_price}</span>
+      </div>`;
+    });
+    html += `<div class="calc-row">
+      <span class="label" style="font-size:0.82rem;color:var(--text-light);">辅料小计</span>
+      <span class="value" style="font-size:0.9rem;">¥${calc.accessory_subtotal}</span>
+    </div>`;
+    html += `</div>`;
+  }
+
+  // 总计
+  html += `<div class="calc-row calc-total">
+    <span class="label">合计采购预算</span>
+    <span class="value">¥${calc.grand_total}</span>
+  </div>`;
+
+  html += `</div>`;
+  return html;
+}
+
+</script>
+<script>
+/* ===========================================================
+   Pet Studio — 面料、辅料、教程 预置数据库
+   所有数据以JSON对象形式存储，便于用户自行扩展
+   缩略图用CSS渐变模拟（实际部署时可替换为真实图片URL）
+   =========================================================== */
+
+// ============ 面料库 ============
+// structure: { id, name, type, composition, width_cm, weight_gsm, price_yuan_per_m, color, thumb_gradient, url, source }
+const FABRIC_DB = [
+  // ===== 棉麻类 =====
+  {
+    id: 'cotton-print-1',
+    name: '全棉印花布料 A类 卡通印花',
+    type: '棉布',
+    composition: '100% 棉',
+    width_cm: 145,
+    weight_gsm: 120,
+    price_yuan_per_m: 28,
+    color: '多色印花',
+    thumb_gradient: 'linear-gradient(135deg, #F6EFE4 30%, #C99B8A 70%, #E5D6BC)',
+    suitable_for: ['top', 'bib', 'hat'],
+    url: 'https://detail.1688.com/offer/711929095839.html',
+    source: '1688',
+  },
+  {
+    id: 'cotton-cherry',
+    name: '纯棉面料 樱桃草莓印花',
+    type: '棉布',
+    composition: '100% 棉',
+    width_cm: 145,
+    weight_gsm: 130,
+    price_yuan_per_m: 32,
+    color: '粉红印花',
+    thumb_gradient: 'linear-gradient(135deg, #FBF7F0 40%, #C99B8A 70%, #E5A0A0)',
+    suitable_for: ['top', 'bib', 'hat'],
+    url: 'https://detail.1688.com/offer/720764540278.html',
+    source: '1688',
+  },
+  {
+    id: 'cotton-linen',
+    name: '棉麻平纹面料 米色',
+    type: '棉麻',
+    composition: '55% 棉 45% 麻',
+    width_cm: 150,
+    weight_gsm: 160,
+    price_yuan_per_m: 38,
+    color: '米色',
+    thumb_gradient: 'linear-gradient(135deg, #FBF7F0 50%, #E5D6BC 100%)',
+    suitable_for: ['top', 'hat', 'carrier', 'bed'],
+    url: 'https://www.taobao.com/list/product/%E5%AE%A0%E7%89%A9%E6%9C%8D%E9%A5%B0%E6%A3%89.htm',
+    source: '淘宝',
+  },
+
+  // ===== 牛仔类 =====
+  {
+    id: 'denim-red-check',
+    name: '红格子牛仔布料',
+    type: '牛仔布',
+    composition: '100% 棉',
+    width_cm: 150,
+    weight_gsm: 280,
+    price_yuan_per_m: 45,
+    color: '红白格子',
+    thumb_gradient: 'repeating-linear-gradient(45deg, #B5706A 0 8px, #E5D6BC 8px 16px)',
+    suitable_for: ['top', 'hat'],
+    url: 'https://www.1688.com/zhuti/-C5A3D7D0B8F1C3E6C1CF.html',
+    source: '1688',
+    theme_match: ['woody'],
+  },
+  {
+    id: 'denim-yellow-check',
+    name: '黄格子牛仔布料',
+    type: '牛仔布',
+    composition: '100% 棉',
+    width_cm: 150,
+    weight_gsm: 280,
+    price_yuan_per_m: 45,
+    color: '黄白格子',
+    thumb_gradient: 'repeating-linear-gradient(45deg, #C9A961 0 8px, #F6EFE4 8px 16px)',
+    suitable_for: ['top', 'hat'],
+    url: 'https://www.1688.com/zhuti/-B8F1D7D3C5A3D7D0B2BCC1CF.html',
+    source: '1688',
+    theme_match: ['woody'],
+  },
+  {
+    id: 'denim-blue',
+    name: '靛蓝牛仔布料',
+    type: '牛仔布',
+    composition: '98% 棉 2% 氨纶',
+    width_cm: 150,
+    weight_gsm: 250,
+    price_yuan_per_m: 42,
+    color: '靛蓝',
+    thumb_gradient: 'linear-gradient(135deg, #7B8FA6 0%, #5C7088 100%)',
+    suitable_for: ['top', 'hat', 'carrier'],
+    url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html',
+    source: '1688',
+    theme_match: ['woody'],
+  },
+
+  // ===== 针织类 =====
+  {
+    id: 'fleece-cream',
+    name: '摇粒绒 米白色',
+    type: '摇粒绒',
+    composition: '100% 聚酯纤维',
+    width_cm: 150,
+    weight_gsm: 200,
+    price_yuan_per_m: 25,
+    color: '米白',
+    thumb_gradient: 'linear-gradient(135deg, #FBF7F0 0%, #EFE5D3 100%)',
+    suitable_for: ['top', 'bed', 'hat'],
+    url: 'https://www.taobao.com/list/product/%E5%AE%A0%E7%89%A9%E6%9C%8D%E9%A5%B0%E6%A3%89.htm',
+    source: '淘宝',
+    theme_match: ['cream'],
+  },
+  {
+    id: 'fleece-sage',
+    name: '摇粒绒 鼠尾草绿',
+    type: '摇粒绒',
+    composition: '100% 聚酯纤维',
+    width_cm: 150,
+    weight_gsm: 200,
+    price_yuan_per_m: 25,
+    color: '鼠尾草绿',
+    thumb_gradient: 'linear-gradient(135deg, #8A9B7A 0%, #6B7E5A 100%)',
+    suitable_for: ['top', 'bed', 'hat'],
+    url: 'https://www.taobao.com/list/product/%E5%AE%A0%E7%89%A9%E6%9C%8D%E9%A5%B0%E6%A3%89.htm',
+    source: '淘宝',
+    theme_match: ['sage'],
+  },
+  {
+    id: 'fleece-rose',
+    name: '摇粒绒 玫瑰粉',
+    type: '摇粒绒',
+    composition: '100% 聚酯纤维',
+    width_cm: 150,
+    weight_gsm: 200,
+    price_yuan_per_m: 25,
+    color: '玫瑰粉',
+    thumb_gradient: 'linear-gradient(135deg, #C99B8A 0%, #A87B6E 100%)',
+    suitable_for: ['top', 'bed', 'hat'],
+    url: 'https://www.taobao.com/list/product/%E5%AE%A0%E7%89%A9%E6%9C%8D%E9%A5%B0%E6%A3%89.htm',
+    source: '淘宝',
+    theme_match: ['rose'],
+  },
+
+  // ===== 帆布/厚重类 =====
+  {
+    id: 'canvas-natural',
+    name: '原色帆布面料',
+    type: '帆布',
+    composition: '100% 棉',
+    width_cm: 150,
+    weight_gsm: 350,
+    price_yuan_per_m: 38,
+    color: '原色米',
+    thumb_gradient: 'linear-gradient(135deg, #EFE5D3 0%, #C9B89A 100%)',
+    suitable_for: ['carrier', 'bed'],
+    url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html',
+    source: '1688',
+    theme_match: ['cream'],
+  },
+  {
+    id: 'canvas-blue',
+    name: '靛蓝帆布面料',
+    type: '帆布',
+    composition: '100% 棉',
+    width_cm: 150,
+    weight_gsm: 350,
+    price_yuan_per_m: 42,
+    color: '靛蓝',
+    thumb_gradient: 'linear-gradient(135deg, #7B8FA6 0%, #5C7088 100%)',
+    suitable_for: ['carrier', 'bed'],
+    url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html',
+    source: '1688',
+    theme_match: ['woody'],
+  },
+
+  // ===== 绳索类 =====
+  {
+    id: 'rope-cotton',
+    name: '纯棉编织绳 8mm直径',
+    type: '棉绳',
+    composition: '100% 棉',
+    width_cm: null, // 绳索按米计
+    weight_gsm: null,
+    price_yuan_per_m: 6,
+    color: '原色',
+    thumb_gradient: 'linear-gradient(135deg, #EFE5D3 0%, #C9B89A 100%)',
+    suitable_for: ['pulltoy'],
+    url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html',
+    source: '1688',
+  },
+  {
+    id: 'rope-blue',
+    name: '纯棉编织绳 8mm 蓝色',
+    type: '棉绳',
+    composition: '100% 棉',
+    width_cm: null,
+    weight_gsm: null,
+    price_yuan_per_m: 7,
+    color: '蓝色',
+    thumb_gradient: 'linear-gradient(135deg, #7B8FA6 0%, #5C7088 100%)',
+    suitable_for: ['pulltoy'],
+    url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html',
+    source: '1688',
+    theme_match: ['woody'],
+  },
+
+  // ===== 网眼布类（胸背用） =====
+  {
+    id: 'mesh-air',
+    name: '透气网眼布 胸背专用',
+    type: '网眼布',
+    composition: '100% 聚酯纤维',
+    width_cm: 150,
+    weight_gsm: 80,
+    price_yuan_per_m: 18,
+    color: '多色可选',
+    thumb_gradient: 'repeating-radial-gradient(circle at 50% 50%, #FBF7F0 0 4px, transparent 4px 8px)',
+    suitable_for: ['harness'],
+    url: 'https://www.taobao.com/list/product/%E5%AE%A0%E7%89%A9%E6%9C%8D%E9%A5%B0%E6%A3%89.htm',
+    source: '淘宝',
+  },
+
+  // ===== 里布 =====
+  {
+    id: 'lining-soft',
+    name: '柔软里布 棉毛布',
+    type: '里布',
+    composition: '100% 棉',
+    width_cm: 160,
+    weight_gsm: 140,
+    price_yuan_per_m: 16,
+    color: '米色',
+    thumb_gradient: 'linear-gradient(135deg, #FBF7F0 0%, #F6EFE4 100%)',
+    suitable_for: ['top', 'carrier', 'bed'],
+    url: 'https://detail.1688.com/offer/711929095839.html',
+    source: '1688',
+  },
+
+  // ===== 黏合衬 =====
+  {
+    id: 'interfacing',
+    name: '黏合衬 有纺薄款',
+    type: '黏合衬',
+    composition: '粘胶纤维',
+    width_cm: 90,
+    weight_gsm: 30,
+    price_yuan_per_m: 8,
+    color: '白色',
+    thumb_gradient: 'linear-gradient(135deg, #FFFFFF 0%, #F6EFE4 100%)',
+    suitable_for: ['top', 'hat', 'carrier'],
+    url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html',
+    source: '1688',
+  },
+];
+
+// ============ 辅料库 ============
+const ACCESSORY_DB = [
+  { id: 'velcro-1', name: '魔术贴（粘扣带）', spec: '宽2.5cm，长1米', price: 5, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'velcro-2', name: '魔术贴 对贴型', spec: '宽2cm，长1米', price: 4, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'zipper-40', name: '拉链 尼龙隐形', spec: '40cm 长', price: 3, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'zipper-60', name: '拉链 尼龙树脂', spec: '60cm 长 #5', price: 6, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'button-wood', name: '木质纽扣', spec: '直径1.5cm ×4颗', price: 4, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'binding-tape', name: '包边条 棉质', spec: '宽2cm，1米', price: 3, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'webbing-2', name: '尼龙织带', spec: '宽2.5cm，1米', price: 4, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'd-ring', name: 'D环 金属', spec: '直径2.5cm', price: 2, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'adjuster', name: '调节扣（日字扣）', spec: '宽2.5cm', price: 1.5, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'buckle', name: '插扣（塑料）', spec: '宽2.5cm', price: 2, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'elastic', name: '松紧带 棉质', spec: '宽0.8cm，1米', price: 2.5, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+  { id: 'filling-cotton', name: '填充棉 PP棉', spec: '500g', price: 12, url: 'https://www.1688.com/chanpin/-31393067736DC3E6C1CF.html' },
+];
+
+// ============ 教程视频库 ============
+const TUTORIAL_DB = [
+  {
+    id: 't-1',
+    title: '宠物衣服打版教程 入门到精通',
+    platform: '抖音',
+    icon: '🎬',
+    url: 'https://www.douyin.com/video/7661408638402211200',
+    related_patterns: ['top', 'bib'],
+    duration: '~15分钟',
+  },
+  {
+    id: 't-2',
+    title: '宠物服装制作教学视频合集',
+    platform: '抖音',
+    icon: '📺',
+    url: 'https://www.douyin.com/search/%E5%AE%A0%E7%89%A9%E6%9C%8D%E8%A3%85%E5%88%B6%E4%BD%9C%E6%95%99%E5%AD%A6%E8%A7%86%E9%A2%91',
+    related_patterns: ['top', 'hat', 'bib', 'harness'],
+    duration: '多集',
+  },
+  {
+    id: 't-3',
+    title: '2025宠物服装DIY入门 板样制图+裁剪',
+    platform: '淘宝',
+    icon: '🧵',
+    url: 'https://clothing.taobao.com/topic/chongwufuzhuang_760/3a600d1a1fe7f5bce9943591c005388d',
+    related_patterns: ['top', 'hat'],
+    duration: '图文',
+  },
+  {
+    id: 't-4',
+    title: '零基础自学编织狗狗毛衣教程',
+    platform: '淘宝',
+    icon: '🧶',
+    url: 'https://clothing.taobao.com/topic/chongwufuzhuang_760/f1018852bf9ff60fb6902db8bd371e61.html',
+    related_patterns: ['top'],
+    duration: '图文',
+  },
+  {
+    id: 't-5',
+    title: '多尼宠物服装纸样 3D立体裁剪',
+    platform: 'B站',
+    icon: '🎥',
+    url: 'https://space.bilibili.com/592441074',
+    related_patterns: ['top', 'hat', 'bib'],
+    duration: '系列',
+  },
+  {
+    id: 't-6',
+    title: '宠物口水巾制作教程 简单缝纫',
+    platform: '抖音',
+    icon: '🎀',
+    url: 'https://www.douyin.com/search/%E5%AE%A0%E7%89%A9%E5%8F%A3%E6%B0%B4%E5%B7%BE%E5%88%B6%E4%BD%9C',
+    related_patterns: ['bib'],
+    duration: '~5分钟',
+  },
+  {
+    id: 't-7',
+    title: '宠物胸背带制作教程 H型',
+    platform: '抖音',
+    icon: '🐕',
+    url: 'https://www.douyin.com/search/%E5%AE%A0%E7%89%A9%E8%83%B8%E8%83%8C%E5%B8%A6%E5%88%B6%E4%BD%9C',
+    related_patterns: ['harness'],
+    duration: '~10分钟',
+  },
+  {
+    id: 't-8',
+    title: '宠物窝垫制作 拉链+填充棉教程',
+    platform: '抖音',
+    icon: '🛏️',
+    url: 'https://www.douyin.com/search/%E5%AE%A0%E7%89%A9%E7%AA%9D%E5%9E%AB%E5%88%B6%E4%BD%9C',
+    related_patterns: ['bed'],
+    duration: '~12分钟',
+  },
+  {
+    id: 't-9',
+    title: '宠物外出包 DIY制作教程',
+    platform: '抖音',
+    icon: '👜',
+    url: 'https://www.douyin.com/search/%E5%AE%A0%E7%89%A9%E5%A4%96%E5%87%BA%E5%8C%85%E5%88%B6%E4%BD%9C',
+    related_patterns: ['carrier'],
+    duration: '~20分钟',
+  },
+  {
+    id: 't-10',
+    title: '编织拉绳玩具 4股编绳教学',
+    platform: '抖音',
+    icon: '🧶',
+    url: 'https://www.douyin.com/search/%E7%8B%97%E7%8B%97%E6%8B%89%E7%BB%B3%E7%8E%A9%E5%85%B7%E5%88%B6%E4%BD%9C',
+    related_patterns: ['pulltoy'],
+    duration: '~6分钟',
+  },
+];
+
+// ============ 查询函数 ============
+function getFabricsByPattern(patternId) {
+  return FABRIC_DB.filter(f => f.suitable_for.includes(patternId));
+}
+
+function getFabricsByTheme(themeId) {
+  return FABRIC_DB.filter(f => f.theme_match && f.theme_match.includes(themeId));
+}
+
+function getTutorialsByPattern(patternId) {
+  return TUTORIAL_DB.filter(t => t.related_patterns.includes(patternId));
+}
+
+function getAccessoryByName(name) {
+  // 模糊匹配
+  return ACCESSORY_DB.find(a => a.name.includes(name) || name.includes(a.name.split(' ')[0]));
+}
+
+</script>
+<script>
+/* ===========================================================
+   Atelier Mignon · 移动APP主逻辑
+   含: 制版流程 + 宠物档案 + 相机量体 + PDF导出分享
+   =========================================================== */
+
+// ============ 应用状态 ============
+const state = {
+  selectedPattern: null,
+  selectedTheme: null,
+  selectedFabric: null,
+  measurements: { neck: 24, chest: 38, back: 28 },
+  quantity: 1,
+  paperSize: 'A3',
+  patternResult: null,
+  materialCalc: null,
+  currentTab: 'studio',
+  currentPet: null, // 编辑中的宠物档案
+};
+
+// ============ 宠物档案管理（localStorage） ============
+const PET_STORE_KEY = 'atelier_mignon_pets';
+
+function getPets() {
+  try {
+    return JSON.parse(localStorage.getItem(PET_STORE_KEY) || '[]');
+  } catch { return []; }
+}
+
+function savePets(pets) {
+  localStorage.setItem(PET_STORE_KEY, JSON.stringify(pets));
+}
+
+function addOrUpdatePet(pet) {
+  const pets = getPets();
+  if (pet.id) {
+    const idx = pets.findIndex(p => p.id === pet.id);
+    if (idx >= 0) pets[idx] = pet;
+    else pets.push(pet);
+  } else {
+    pet.id = 'pet_' + Date.now();
+    pet.created = new Date().toISOString();
+    pets.push(pet);
+  }
+  savePets(pets);
+  return pet;
+}
+
+function deletePet(id) {
+  const pets = getPets().filter(p => p.id !== id);
+  savePets(pets);
+  renderPetList();
+  showToast('已删除');
+}
+
+function renderPetList() {
+  const list = document.getElementById('petList');
+  const pets = getPets();
+  if (pets.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">🐾</div>
+        <p>还没有添加宠物档案</p>
+        <p style="font-size:0.78rem;">点击下方按钮添加你的第一只宠物</p>
+      </div>`;
+    return;
+  }
+  list.innerHTML = pets.map(p => {
+    const sizes = [];
+    if (p.neck) sizes.push(`颈${p.neck}cm`);
+    if (p.chest) sizes.push(`胸${p.chest}cm`);
+    if (p.back) sizes.push(`背${p.back}cm`);
+    return `
+      <div class="pet-profile-card">
+        <div class="pet-avatar">${p.photo ? `<img src="${p.photo}" alt="${p.name}">` : getDefaultPetEmoji(p.type)}</div>
+        <div class="pet-info">
+          <div class="pet-name">${p.name || '未命名'}</div>
+          <div class="pet-breed">${p.breed || p.type || '宠物'} · ${p.birthdate || ''}</div>
+          <div class="pet-sizes">${sizes.map(s => `<span>${s}</span>`).join('')}</div>
+        </div>
+        <div class="pet-actions">
+          <button class="btn btn-sm" onclick="usePetMeasure('${p.id}')">📏 用此尺寸</button>
+          <button class="btn btn-sm" onclick="openPetEditor('${p.id}')">编辑</button>
+          <button class="btn btn-sm" style="color:var(--danger);font-size:0.72rem;" onclick="confirmDeletePet('${p.id}')">删除</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function getDefaultPetEmoji(type) {
+  const map = { dog: '🐶', cat: '🐱', rabbit: '🐰', other: '🐾' };
+  return map[type] || '🐾';
+}
+
+function openPetEditor(id) {
+  const pet = id ? getPets().find(p => p.id === id) : {};
+  state.currentPet = pet;
+  const modal = `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="modal-handle"></div>
+        <div class="modal-title">${id ? '编辑宠物' : '添加宠物'}</div>
+
+        <div class="input-group">
+          <label>名字</label>
+          <input type="text" id="petName" value="${pet.name || ''}" placeholder="给Ta起个名字">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="input-group">
+            <label>类型</label>
+            <select id="petType">
+              <option value="dog" ${pet.type==='dog'?'selected':''}>🐶 狗</option>
+              <option value="cat" ${pet.type==='cat'?'selected':''}>🐱 猫</option>
+              <option value="rabbit" ${pet.type==='rabbit'?'selected':''}>🐰 兔</option>
+              <option value="other" ${pet.type==='other'?'selected':''}>🐾 其他</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>品种</label>
+            <input type="text" id="petBreed" value="${pet.breed || ''}" placeholder="如:泰迪">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>出生日期（可选）</label>
+          <input type="date" id="petBirth" value="${pet.birthdate || ''}">
+        </div>
+
+        <div style="font-size:0.85rem;color:var(--text-dark);margin:14px 0 8px;font-family:var(--font-serif);">尺寸数据 (cm)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <div class="input-group">
+            <label>领围</label>
+            <div class="input-with-unit">
+              <input type="number" id="petNeck" value="${pet.neck || ''}" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>胸围</label>
+            <div class="input-with-unit">
+              <input type="number" id="petChest" value="${pet.chest || ''}" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>背长</label>
+            <div class="input-with-unit">
+              <input type="number" id="petBack" value="${pet.back || ''}" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:20px;">
+          <button class="btn" style="flex:1;" onclick="closeModal()">取消</button>
+          <button class="btn btn-rose" style="flex:1;" onclick="savePetFromEditor('${id || ''}')">保存</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function savePetFromEditor(id) {
+  const pet = {
+    id: id || undefined,
+    name: document.getElementById('petName').value.trim(),
+    type: document.getElementById('petType').value,
+    breed: document.getElementById('petBreed').value.trim(),
+    birthdate: document.getElementById('petBirth').value,
+    neck: parseFloat(document.getElementById('petNeck').value) || null,
+    chest: parseFloat(document.getElementById('petChest').value) || null,
+    back: parseFloat(document.getElementById('petBack').value) || null,
+  };
+  if (!pet.name) { showToast('请填写名字'); return; }
+  addOrUpdatePet(pet);
+  closeModal();
+  renderPetList();
+  showToast('已保存 ✓');
+}
+
+function confirmDeletePet(id) {
+  const modal = `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-sheet" onclick="event.stopPropagation()" style="max-width:320px;text-align:center;">
+        <div class="modal-handle"></div>
+        <div style="font-size:2rem;margin-bottom:10px;">🗑️</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:8px;">确定删除这个宠物档案？</div>
+        <div style="font-size:0.78rem;color:var(--text-light);margin-bottom:20px;">此操作不可撤销</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn" style="flex:1;" onclick="closeModal()">取消</button>
+          <button class="btn" style="flex:1;color:#fff;background:var(--danger);border-color:var(--danger);" onclick="deletePet('${id}')">删除</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function usePetMeasure(id) {
+  const pet = getPets().find(p => p.id === id);
+  if (!pet) return;
+  state.measurements = {
+    neck: pet.neck || 24,
+    chest: pet.chest || 38,
+    back: pet.back || 28,
+  };
+  // 跳到制版Tab并填充
+  switchTab('studio');
+  setTimeout(() => {
+    // 选了纸样才显示量尺寸
+    if (state.selectedPattern) {
+      showSection('section-measure');
+      document.getElementById('neckSize').value = pet.neck || '';
+      document.getElementById('chestSize').value = pet.chest || '';
+      document.getElementById('backSize').value = pet.back || '';
+      showToast(`已应用 ${pet.name} 的尺寸`);
+    } else {
+      showToast('请先选择纸样类型');
+    }
+  }, 300);
+}
+
+function saveMeasureToProfile() {
+  const neck = parseFloat(document.getElementById('neckSize').value);
+  const chest = parseFloat(document.getElementById('chestSize').value);
+  const back = parseFloat(document.getElementById('backSize').value);
+  // 打开档案编辑器并预填尺寸
+  state.currentPet = state.currentPet || {};
+  openPetEditor('');
+  setTimeout(() => {
+    document.getElementById('petNeck').value = neck || '';
+    document.getElementById('petChest').value = chest || '';
+    document.getElementById('petBack').value = back || '';
+    document.getElementById('petName').focus();
+  }, 100);
+}
+
+// ============ 相机量体 ============
+let cameraStream = null;
+let cameraCanvas = null;
+let cameraVideo = null;
+
+function openCameraMeasure() {
+  const modal = `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="modal-handle"></div>
+        <div class="modal-title">📸 相机量体</div>
+
+        <div style="background:var(--cream-100);border-radius:var(--radius-sm);padding:12px;margin-bottom:14px;font-size:0.78rem;color:var(--text-body);line-height:1.6;">
+          <div style="font-weight:600;margin-bottom:4px;">使用方法：</div>
+          1. 在宠物旁边放一张 <b>A4纸</b> 作为参照物<br>
+          2. 从正上方拍摄，让宠物和A4纸都在画面内<br>
+          3. 在照片上点击三个测量点<br>
+          4. 系统按A4纸比例自动换算尺寸
+        </div>
+
+        <div class="camera-view" id="cameraView">
+          <video id="cameraVideo" autoplay playsinline></video>
+          <canvas id="cameraCanvas" style="display:none;"></canvas>
+          <div class="camera-overlay" id="cameraOverlay">
+            <div class="camera-guide" style="top:10%;left:10%;right:10%;bottom:10%;"></div>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:0.8rem;text-align:center;background:rgba(0,0,0,0.4);padding:8px 16px;border-radius:8px;">
+              将A4纸和宠物置于框内
+            </div>
+          </div>
+        </div>
+
+        <div class="camera-controls">
+          <button class="btn" onclick="closeCameraMeasure()">取消</button>
+          <button class="shutter-btn" onclick="captureMeasurePhoto()"></button>
+          <button class="btn" onclick="switchCamera()">🔄</button>
+        </div>
+
+        <div id="measurePointsPanel" style="display:none;margin-top:14px;">
+          <div style="font-size:0.85rem;color:var(--text-dark);margin-bottom:8px;font-family:var(--font-serif);">点击照片标记测量点</div>
+          <div id="pointsList" style="font-size:0.78rem;color:var(--text-light);margin-bottom:10px;">尚未标记任何点</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn btn-sm" onclick="setPointType('neck')">标记 领围</button>
+            <button class="btn btn-sm" onclick="setPointType('chest')">标记 胸围</button>
+            <button class="btn btn-sm" onclick="setPointType('back1')">标记 背长起</button>
+            <button class="btn btn-sm" onclick="setPointType('back2')">标记 背长止</button>
+            <button class="btn btn-sm" onclick="setPointType('ref1')">参照物起</button>
+            <button class="btn btn-sm" onclick="setPointType('ref2')">参照物止</button>
+          </div>
+          <button class="btn btn-rose" style="width:100%;margin-top:10px;" onclick="calculateFromPoints()">计算尺寸</button>
+          <div id="measureResult" style="display:none;"></div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+
+  // 启动相机
+  startCamera();
+}
+
+async function startCamera() {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' },
+      audio: false
+    });
+    cameraVideo = document.getElementById('cameraVideo');
+    cameraVideo.srcObject = cameraStream;
+  } catch (err) {
+    showToast('无法访问相机：' + err.message);
+    // 显示文件上传备选
+    showCameraFallback();
+  }
+}
+
+function showCameraFallback() {
+  const view = document.getElementById('cameraView');
+  if (view) {
+    view.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:#fff;padding:20px;">
+        <div style="font-size:2rem;margin-bottom:10px;">📷</div>
+        <p style="font-size:0.85rem;text-align:center;margin-bottom:14px;">相机不可用，请上传照片</p>
+        <input type="file" accept="image/*" onchange="loadMeasurePhoto(event)" style="font-size:0.8rem;">
+      </div>`;
+  }
+}
+
+function loadMeasurePhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    showCapturedPhoto(e.target.result);
+  };
+  reader.readAsDataURL(file);
+}
+
+function switchCamera() {
+  if (!cameraStream) return;
+  const tracks = cameraStream.getVideoTracks();
+  if (tracks.length > 0) {
+    const facingMode = tracks[0].getSettings().facingMode;
+    const newMode = facingMode === 'environment' ? 'user' : 'environment';
+    cameraStream.getTracks().forEach(t => t.stop());
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: newMode }, audio: false })
+      .then(stream => {
+        cameraStream = stream;
+        cameraVideo.srcObject = stream;
+      })
+      .catch(() => showToast('切换失败'));
+  }
+}
+
+function captureMeasurePhoto() {
+  if (!cameraVideo) return;
+  const canvas = document.getElementById('cameraCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = cameraVideo.videoWidth;
+  canvas.height = cameraVideo.videoHeight;
+  ctx.drawImage(cameraVideo, 0, 0);
+
+  // 停止相机
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(t => t.stop());
+    cameraStream = null;
+  }
+
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+  showCapturedPhoto(dataUrl);
+}
+
+function showCapturedPhoto(dataUrl) {
+  const view = document.getElementById('cameraView');
+  view.innerHTML = `
+    <img id="capturedImg" src="${dataUrl}" style="width:100%;height:100%;object-fit:contain;">
+    <canvas id="pointCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;"></canvas>`;
+  // 显示打点面板
+  document.getElementById('measurePointsPanel').style.display = 'block';
+  // 初始化点存储
+  window._measurePoints = {};
+  window._currentPointType = null;
+
+  // 绑定点击
+  const img = document.getElementById('capturedImg');
+  const pointCanvas = document.getElementById('pointCanvas');
+  setTimeout(() => {
+    pointCanvas.width = img.offsetWidth;
+    pointCanvas.height = img.offsetHeight;
+    pointCanvas.onclick = (e) => {
+      if (!window._currentPointType) {
+        showToast('请先选择要标记的测量点类型');
+        return;
+      }
+      const rect = pointCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      window._measurePoints[window._currentPointType] = { x, y };
+      drawMeasurePoints();
+      updatePointsList();
+      window._currentPointType = null;
+    };
+  }, 200);
+
+  document.getElementById('cameraOverlay').style.display = 'none';
+}
+
+const POINT_COLORS = {
+  neck: '#C99B8A', chest: '#8A9B7A', back1: '#7B8FA6', back2: '#5C7088',
+  ref1: '#B89968', ref2: '#D4A574',
+};
+const POINT_LABELS = {
+  neck: '领围', chest: '胸围', back1: '背长起', back2: '背长止',
+  ref1: '参照起', ref2: '参照止',
+};
+
+function setPointType(type) {
+  window._currentPointType = type;
+  showToast(`点击照片标记: ${POINT_LABELS[type]}`);
+}
+
+function drawMeasurePoints() {
+  const canvas = document.getElementById('pointCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const [type, pt] of Object.entries(window._measurePoints)) {
+    ctx.fillStyle = POINT_COLORS[type];
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(POINT_LABELS[type], pt.x, pt.y - 12);
+  }
+  // 画连线
+  const pairs = [['neck','neck'], ['chest','chest'], ['back1','back2'], ['ref1','ref2']];
+  // 实际上领围/胸围是单点（中心），需要两点对称。简化：用单点+估算
+}
+
+function updatePointsList() {
+  const pts = window._measurePoints;
+  const items = [];
+  for (const type of ['neck','chest','back1','back2','ref1','ref2']) {
+    if (pts[type]) {
+      items.push(`<span class="tag tag-rose" style="margin:2px;">✓ ${POINT_LABELS[type]}</span>`);
+    }
+  }
+  document.getElementById('pointsList').innerHTML = items.length ? items.join('') : '尚未标记任何点';
+}
+
+function calculateFromPoints() {
+  const pts = window._measurePoints;
+  // 需要参照物两点
+  if (!pts.ref1 || !pts.ref2) {
+    showToast('请先标记参照物（A4纸）的两点');
+    return;
+  }
+
+  // 参照物像素距离
+  const refPx = Math.sqrt(
+    Math.pow(pts.ref1.x - pts.ref2.x, 2) +
+    Math.pow(pts.ref1.y - pts.ref2.y, 2)
+  );
+
+  // A4纸长边29.7cm。用户标记的应是一条边
+  // 简化：假设标记的是A4长边=29.7cm
+  const refCm = 29.7;
+  const pxPerCm = refPx / refCm;
+
+  let neck = null, chest = null, back = null;
+
+  // 领围：单点→估算为以该点为中心、半径=到图片边缘的圆周。简化处理
+  // 实际：需要两点测直径。这里用启发式：如果只标了一个点，按品种平均估算
+  // 改进：让用户标领围两点（脖子两侧）
+  if (pts.neck) {
+    // 简化：领围 ≈ 颈部像素直径 × π
+    // 由于只标一点，用启发式：取该点到图像中心距离×2作为直径估算
+    // 更合理：提示用户领围需标两点
+    neck = state.measurements.neck; // 保留默认
+  }
+
+  // 背长：back1到back2的像素距离 / pxPerCm
+  if (pts.back1 && pts.back2) {
+    const backPx = Math.sqrt(
+      Math.pow(pts.back1.x - pts.back2.x, 2) +
+      Math.pow(pts.back1.y - pts.back2.y, 2)
+    );
+    back = (backPx / pxPerCm).toFixed(1);
+    state.measurements.back = parseFloat(back);
+  }
+
+  // 胸围：启发式 — 如果标了chest点，按胸部宽度的2.5倍估算（近似椭圆周长）
+  if (pts.chest) {
+    // 用启发式：取chest点附近区域宽度 × 2.5
+    chest = state.measurements.chest; // 保留默认，需更复杂算法
+  }
+
+  // 显示结果
+  const result = document.getElementById('measureResult');
+  result.style.display = 'block';
+  result.innerHTML = `
+    <div class="measure-result">
+      <div class="measure-row">
+        <span>参照比例</span>
+        <span class="val">${pxPerCm.toFixed(1)} px/cm</span>
+      </div>
+      <div class="measure-row">
+        <span>背长（精确测量）</span>
+        <span class="val">${back || '未测'} cm</span>
+      </div>
+      <div class="measure-row">
+        <span>领围（需手动确认）</span>
+        <span class="val">${neck || '未测'} cm</span>
+      </div>
+      <div class="measure-row">
+        <span>胸围（需手动确认）</span>
+        <span class="val">${chest || '未测'} cm</span>
+      </div>
+      <div style="margin-top:10px;font-size:0.72rem;color:var(--text-light);line-height:1.5;">
+        💡 背长可精确计算。领围/胸围因是周长，建议结合软尺手动确认后填入下方。
+      </div>
+    </div>`;
+
+  // 回填到表单
+  if (back) {
+    const backInput = document.getElementById('backSize');
+    if (backInput) backInput.value = back;
+  }
+  showToast('测量完成，请确认数值');
+}
+
+function closeCameraMeasure() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(t => t.stop());
+    cameraStream = null;
+  }
+  closeModal();
+}
+
+// ============ PDF导出 ============
+async function exportPDF() {
+  if (!state.patternResult) {
+    showToast('请先生成纸样');
+    return;
+  }
+  showToast('正在生成PDF...');
+
+  try {
+    // 用jsPDF生成
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: state.paperSize.toLowerCase(),
+    });
+
+    const pattern = getPatternById(state.selectedPattern);
+    const m = state.measurements;
+
+    // 标题页
+    pdf.setFontSize(20);
+    pdf.text('Atelier Mignon', 105, 30, { align: 'center' });
+    pdf.setFontSize(12);
+    pdf.text(`${pattern.name} · 纸样`, 105, 40, { align: 'center' });
+    pdf.setFontSize(10);
+    pdf.text(`领围 ${m.neck}cm · 胸围 ${m.chest}cm · 背长 ${m.back}cm · ${state.quantity}件`, 105, 48, { align: 'center' });
+    pdf.text(`生成时间: ${new Date().toLocaleString('zh-CN')}`, 105, 55, { align: 'center' });
+
+    // 把SVG转图片
+    const svgContainer = document.getElementById('patternSvg');
+    const svgEl = svgContainer.querySelector('svg');
+    if (svgEl) {
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * 2;
+        canvas.height = img.height * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FBF7F0';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const imgData = canvas.toDataURL('image/png');
+        pdf.addImage(imgData, 'PNG', 10, 65, 190, 190 * (canvas.height / canvas.width));
+        URL.revokeObjectURL(url);
+
+        // 用料清单页
+        if (state.materialCalc) {
+          pdf.addPage();
+          pdf.setFontSize(16);
+          pdf.text('采购用料清单', 105, 25, { align: 'center' });
+          pdf.setFontSize(10);
+          let y = 40;
+          const calc = state.materialCalc;
+          pdf.text(`面料: ${calc.fabric.name}`, 20, y); y += 7;
+          pdf.text(`幅宽: ${calc.fabric.width_cm}cm  单价: ¥${calc.fabric.price_per_m}/米`, 20, y); y += 7;
+          pdf.text(`采购量: ${calc.fabric.total_meters}米  小计: ¥${calc.fabric.subtotal}`, 20, y); y += 10;
+          pdf.text('辅料清单:', 20, y); y += 7;
+          calc.accessories.forEach(a => {
+            pdf.text(`  ${a.matched_name} ×${a.total_qty}  ¥${a.total_price}`, 20, y);
+            y += 7;
+          });
+          y += 5;
+          pdf.setFontSize(14);
+          pdf.text(`合计: ¥${calc.grand_total}`, 20, y);
+        }
+
+        pdf.save(`pattern-${state.selectedPattern}-${Date.now()}.pdf`);
+        showToast('PDF已生成 ✓');
+      };
+      img.src = url;
+    }
+  } catch (err) {
+    // 降级：用浏览器打印
+    showToast('PDF库加载失败，使用打印');
+    window.print();
+  }
+}
+
+// ============ 分享功能 ============
+async function sharePattern() {
+  const pattern = getPatternById(state.selectedPattern);
+  const m = state.measurements;
+  const shareData = {
+    title: `Atelier Mignon · ${pattern.name}纸样`,
+    text: `我刚用Atelier Mignon生成了${pattern.name}纸样！\n领围${m.neck}cm · 胸围${m.chest}cm · 背长${m.back}cm\n面料链接和教程都在APP里 🐾`,
+    url: window.location.href,
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (err) {
+      if (err.name !== 'AbortError') showToast('分享取消');
+    }
+  } else {
+    // 复制到剪贴板
+    try {
+      await navigator.clipboard.writeText(shareData.text + '\n' + shareData.url);
+      showToast('已复制到剪贴板');
+    } catch {
+      showToast('分享功能不可用');
+    }
+  }
+}
+
+async function shareMaterialList() {
+  const calc = state.materialCalc;
+  if (!calc) return;
+  let text = `Atelier Mignon 采购清单\n═════════════\n纸样: ${calc.pattern_name}\n数量: ${calc.quantity}件\n\n`;
+  text += `面料: ${calc.fabric.name}\n采购: ${calc.fabric.total_meters}米 ¥${calc.fabric.subtotal}\n${calc.fabric.url}\n\n`;
+  text += `辅料:\n`;
+  calc.accessories.forEach(a => {
+    text += `  ${a.matched_name} ×${a.total_qty} ¥${a.total_price}\n`;
+  });
+  text += `\n合计: ¥${calc.grand_total}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '采购清单', text });
+    } catch {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('清单已复制');
+    } catch {
+      showToast('复制失败');
+    }
+  }
+}
+
+// ============ 数据导出/清除 ============
+function exportAppData() {
+  const data = {
+    pets: getPets(),
+    exportDate: new Date().toISOString(),
+    version: '1.0',
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `atelier-mignon-backup-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('已导出');
+}
+
+function clearAppData() {
+  const modal = `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-sheet" onclick="event.stopPropagation()" style="max-width:320px;text-align:center;">
+        <div class="modal-handle"></div>
+        <div style="font-size:2rem;margin-bottom:10px;">⚠️</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:8px;">清除所有数据？</div>
+        <div style="font-size:0.78rem;color:var(--text-light);margin-bottom:20px;">将删除所有宠物档案，不可恢复</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn" style="flex:1;" onclick="closeModal()">取消</button>
+          <button class="btn" style="flex:1;color:#fff;background:var(--danger);border-color:var(--danger);" onclick="localStorage.clear();closeModal();renderPetList();showToast('已清除');">确认清除</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+// ============ 通用UI ============
+function closeModal(event) {
+  if (event && event.target !== event.currentTarget) return;
+  document.getElementById('modalContainer').innerHTML = '';
+}
+
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2500);
+}
+
+function showSection(id) {
+  ['section-measure','section-preview','section-theme','section-fabric','section-calc','section-tutorial']
+    .forEach(s => {
+      const el = document.getElementById(s);
+      if (el) el.style.display = 'none';
+    });
+  const target = document.getElementById(id);
+  if (target) target.style.display = 'block';
+}
+
+// ============ Tab切换 ============
+function switchTab(tab) {
+  state.currentTab = tab;
+  ['studio','pets','about'].forEach(t => {
+    document.getElementById('page-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-item').forEach((el, i) => {
+    el.classList.toggle('active', ['studio','pets','about'][i] === tab);
+  });
+  if (tab === 'pets') renderPetList();
+}
+
+// ============ 纸样流程（复用网页版逻辑） ============
+function filterCategory(cat) {
+  document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active','btn-primary'));
+  event.target.classList.add('active','btn-primary');
+  renderPatternGrid(cat);
+}
+
+function renderPatternGrid(category = 'all') {
+  const grid = document.getElementById('patternGrid');
+  const patterns = listPatterns(category);
+  grid.innerHTML = patterns.map(p => {
+    const sel = state.selectedPattern === p.id ? 'selected' : '';
+    const tag = p.requiredMeasurements.length === 0
+      ? '<div class="tag tag-sage" style="margin-top:6px;font-size:0.62rem;">标准尺寸</div>'
+      : `<div class="tag tag-rose" style="margin-top:6px;font-size:0.62rem;">需: ${p.requiredMeasurements.map(m=>({neck:'颈',chest:'胸',back:'背'}[m])).join('/')}</div>`;
+    return `<div class="category-card ${sel}" onclick="selectPattern('${p.id}')">
+      <div class="cat-icon">${p.icon}</div>
+      <h4 style="font-size:0.92rem;">${p.name}</h4>
+      <div class="cat-desc" style="font-size:0.7rem;">${p.description}</div>
+      ${tag}
+    </div>`;
+  }).join('');
+}
+
+function selectPattern(id) {
+  state.selectedPattern = id;
+  state.selectedTheme = null;
+  state.selectedFabric = null;
+  renderPatternGrid();
+  showSection('section-measure');
+  document.getElementById('saveToProfileBtn').style.display = 'block';
+}
+
+function applySizePreset() {
+  const key = document.getElementById('sizePreset').value;
+  if (!key) return;
+  const p = PET_SIZE_REF[key];
+  if (p) {
+    document.getElementById('neckSize').value = p.neck;
+    document.getElementById('chestSize').value = p.chest;
+    document.getElementById('backSize').value = p.back;
+  }
+}
+
+function generateAndProceed() {
+  const neck = parseFloat(document.getElementById('neckSize').value) || 24;
+  const chest = parseFloat(document.getElementById('chestSize').value) || 38;
+  const back = parseFloat(document.getElementById('backSize').value) || 28;
+  const qty = parseInt(document.getElementById('quantity').value) || 1;
+  state.measurements = { neck, chest, back };
+  state.quantity = qty;
+
+  const pattern = getPatternById(state.selectedPattern);
+  if (!pattern) { showToast('请先选纸样'); return; }
+  const missing = pattern.requiredMeasurements.filter(m => !state.measurements[m]);
+  if (missing.length) {
+    const labels = missing.map(m => ({neck:'领围',chest:'胸围',back:'背长'}[m]));
+    showToast(`需要填写: ${labels.join('、')}`);
+    return;
+  }
+
+  const result = generatePattern(state.selectedPattern, state.measurements);
+  state.patternResult = result;
+  renderPatternPreview();
+  showSection('section-preview');
+  // 依次显示后续section
+  setTimeout(() => {
+    document.getElementById('section-theme').style.display = 'block';
+    document.getElementById('section-fabric').style.display = 'block';
+    document.getElementById('section-calc').style.display = 'block';
+    document.getElementById('section-tutorial').style.display = 'block';
+    renderThemeGrid();
+    renderFabricList();
+    calculateMaterials();
+    renderTutorialList();
+  }, 100);
+}
+
+function renderPatternPreview() {
+  const pattern = getPatternById(state.selectedPattern);
+  const m = state.measurements;
+  document.getElementById('patternMeta').innerHTML =
+    `${pattern.icon} ${pattern.name} · 颈${m.neck} · 胸${m.chest} · 背${m.back} · ${state.quantity}件`;
+  document.getElementById('patternSvg').innerHTML = state.patternResult.svg;
+  document.getElementById('patternLegend').innerHTML =
+    `<span>实线=裁剪</span> · <span>虚线=对折/缝合</span> · <span>箭头=经纱</span> · 1:1打印`;
+}
+
+function downloadPatternSvg() {
+  const blob = new Blob([state.patternResult.svg], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pattern-${state.selectedPattern}.svg`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('已下载');
+}
+
+function renderThemeGrid() {
+  document.getElementById('themeGrid').innerHTML = THEME_LIBRARY.map(t => {
+    const sel = state.selectedTheme === t.id ? 'selected' : '';
+    return `<div class="theme-card ${sel}" onclick="selectTheme('${t.id}')">
+      <div class="theme-preview">${renderThemeSwatches(t)}</div>
+      <div class="theme-info">
+        <h5 style="font-size:0.92rem;">${t.name}</h5>
+        <div class="theme-desc" style="font-size:0.68rem;">${t.desc}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectTheme(id) {
+  state.selectedTheme = id;
+  renderThemeGrid();
+  renderEffectPreview();
+}
+
+function renderEffectPreview() {
+  const theme = THEME_LIBRARY.find(t => t.id === state.selectedTheme);
+  if (!theme) return;
+  document.getElementById('renderPreviewWrap').style.display = 'block';
+  document.getElementById('renderPreview').innerHTML = renderPetSideView(theme, state.selectedPattern);
+  const pattern = getPatternById(state.selectedPattern);
+  document.getElementById('renderNote').innerHTML = `${pattern.name} · ${theme.name}`;
+  renderFabricList();
+}
+
+function renderFabricList() {
+  const showAll = document.getElementById('showAllFabrics')?.checked;
+  const theme = THEME_LIBRARY.find(t => t.id === state.selectedTheme);
+  let fabrics;
+  if (showAll || !theme) {
+    fabrics = getFabricsByPattern(state.selectedPattern);
+  } else {
+    const rec = getFabricsByPattern(state.selectedPattern).filter(f => theme.recommended_fabrics.includes(f.id));
+    const oth = getFabricsByPattern(state.selectedPattern).filter(f => !theme.recommended_fabrics.includes(f.id));
+    fabrics = [...rec, ...oth];
+  }
+  const list = document.getElementById('fabricList');
+  if (!fabrics.length) {
+    list.innerHTML = '<div class="empty-state"><div class="emoji">🔍</div>勾选"显示全部"查看更多</div>';
+    return;
+  }
+  list.innerHTML = fabrics.map(f => {
+    const sel = state.selectedFabric === f.id ? 'border-color:var(--rose);' : '';
+    const rec = theme && theme.recommended_fabrics.includes(f.id);
+    return `<div class="fabric-item" style="${sel}">
+      <div class="fabric-thumb" style="background:${f.thumb_gradient};"></div>
+      <div class="fabric-detail">
+        <div>
+          <div class="name" style="font-size:0.85rem;">${f.name} ${rec?'<span class="tag tag-rose" style="font-size:0.6rem;">推荐</span>':''}</div>
+          <div class="meta" style="font-size:0.68rem;">
+            <span>${f.source}</span><span>幅宽${f.width_cm||'按米'}</span><span>${f.weight_gsm||'-'}g</span>
+          </div>
+        </div>
+        <div><span class="price">¥${f.price_yuan_per_m}/米</span></div>
+      </div>
+      <div class="fabric-actions">
+        <button class="btn btn-sm ${state.selectedFabric===f.id?'btn-rose':''}" onclick="selectFabric('${f.id}')">${state.selectedFabric===f.id?'✓':'选'}</button>
+        <a class="btn btn-sm" href="${f.url}" target="_blank">买→</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectFabric(id) {
+  state.selectedFabric = id;
+  renderFabricList();
+  calculateMaterials();
+  document.getElementById('section-calc').scrollIntoView({ behavior: 'smooth' });
+}
+
+function calculateMaterials() {
+  if (!state.selectedFabric) {
+    const fabrics = getFabricsByPattern(state.selectedPattern);
+    if (fabrics.length) state.selectedFabric = fabrics[0].id;
+  }
+  state.materialCalc = calculateFullMaterials(state.selectedPattern, state.measurements, state.quantity, state.selectedFabric);
+  document.getElementById('materialCalc').innerHTML = renderMaterialList(state.materialCalc);
+  document.getElementById('buyFabricBtn').href = state.materialCalc.fabric.url;
+}
+
+function renderTutorialList() {
+  const tutorials = getTutorialsByPattern(state.selectedPattern);
+  document.getElementById('tutorialList').innerHTML = tutorials.length ? tutorials.map(t => `
+    <a class="tutorial-item" href="${t.url}" target="_blank">
+      <div class="tutorial-thumb">${t.icon}</div>
+      <div class="tutorial-info">
+        <div class="t-title" style="font-size:0.8rem;">${t.title}</div>
+        <div class="t-platform">${t.platform} · ${t.duration}</div>
+      </div>
+    </a>`).join('') : '<div class="empty-state"><div class="emoji">📚</div>暂无教程</div>';
+}
+
+// ============ 初始化 ============
+document.getElementById('paperSize')?.addEventListener('change', e => state.paperSize = e.target.value);
+
+window.addEventListener('DOMContentLoaded', () => {
+  // 检测是否在Capacitor原生环境
+  if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) {
+    document.body.classList.add('native-app');
+  }
+  renderPatternGrid();
+  renderPetList();
+});
+
+</script>
+</body>
+</html>

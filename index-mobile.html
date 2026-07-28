@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Atelier Mignon">
+<title>Atelier Mignon · 宠物制版</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- jsPDF 用于PDF导出 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="native-app">
+
+<div class="app-container">
+
+  <!-- ===================== 移动端顶栏 ===================== -->
+  <div class="mobile-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-mark" style="width:36px;height:36px;font-size:18px;">🐾</div>
+      <div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;color:var(--text-dark);font-weight:600;line-height:1.1;">Atelier Mignon</div>
+        <div style="font-size:0.6rem;color:var(--text-light);letter-spacing:0.1em;text-transform:uppercase;">宠物制版工作台</div>
+      </div>
+    </div>
+    <select id="paperSize" style="width:auto;padding:4px 10px;font-size:0.72rem;">
+      <option value="A4">A4</option>
+      <option value="A3" selected>A3</option>
+    </select>
+  </div>
+
+  <!-- ===================== 页面: 工作台 (7步流程) ===================== -->
+  <div id="page-studio">
+
+    <div class="section-title" style="margin-top:10px;">
+      <span class="ornament"></span>
+      <h2><span class="num">01</span>选择纸样</h2>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-sm cat-filter active" data-cat="all" onclick="filterCategory('all')">全部</button>
+      <button class="btn btn-sm cat-filter" data-cat="clothing" onclick="filterCategory('clothing')">服装</button>
+      <button class="btn btn-sm cat-filter" data-cat="accessory" onclick="filterCategory('accessory')">配饰</button>
+      <button class="btn btn-sm cat-filter" data-cat="harness" onclick="filterCategory('harness')">胸背</button>
+      <button class="btn btn-sm cat-filter" data-cat="toy" onclick="filterCategory('toy')">玩具</button>
+      <button class="btn btn-sm cat-filter" data-cat="bed" onclick="filterCategory('bed')">窝垫</button>
+      <button class="btn btn-sm cat-filter" data-cat="carrier" onclick="filterCategory('carrier')">外出包</button>
+    </div>
+
+    <div class="category-grid" id="patternGrid"></div>
+
+    <!-- 步骤2: 量尺寸 -->
+    <div id="section-measure" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">02</span>输入尺寸</h2>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button class="btn btn-sm" style="flex:1;" onclick="openCameraMeasure()">📸 相机量体</button>
+          <select id="sizePreset" onchange="applySizePreset()" style="width:auto;padding:6px 10px;font-size:0.78rem;flex:1;">
+            <option value="">选参考体型</option>
+            <option value="extra_small">迷你 N18 C30 B22</option>
+            <option value="small">小型 N24 C38 B28</option>
+            <option value="medium">中型 N30 C46 B34</option>
+            <option value="large">大型 N38 C56 B42</option>
+            <option value="extra_large">巨型 N50 C72 B52</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="input-group">
+            <label>领围 Neck</label>
+            <div class="input-with-unit">
+              <input type="number" id="neckSize" placeholder="24" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>胸围 Chest</label>
+            <div class="input-with-unit">
+              <input type="number" id="chestSize" placeholder="38" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>背长 Back</label>
+            <div class="input-with-unit">
+              <input type="number" id="backSize" placeholder="28" step="0.5">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>件数</label>
+            <div class="input-with-unit">
+              <input type="number" id="quantity" value="1" min="1">
+              <span class="unit">件</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-rose btn-lg" style="width:100%;margin-top:10px;" onclick="generateAndProceed()">生成纸样 →</button>
+
+        <div id="saveToProfileBtn" style="margin-top:10px;display:none;">
+          <button class="btn btn-sm" style="width:100%;" onclick="saveMeasureToProfile()">💾 保存到宠物档案</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤3: 看纸样 -->
+    <div id="section-preview" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">03</span>纸样预览</h2>
+      </div>
+      <div id="patternMeta" style="font-family:var(--font-serif);color:var(--text-dark);font-size:0.95rem;margin-bottom:10px;"></div>
+      <div class="pattern-preview">
+        <div class="pattern-svg-container" id="patternSvg"></div>
+        <div id="patternLegend" style="margin-top:10px;font-size:0.72rem;color:var(--text-light);text-align:center;"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn btn-sm" style="flex:1;" onclick="exportPDF()">📄 导出PDF</button>
+        <button class="btn btn-sm" style="flex:1;" onclick="sharePattern()">📤 分享</button>
+        <button class="btn btn-sm" style="flex:1;" onclick="downloadPatternSvg()">💾 SVG</button>
+      </div>
+    </div>
+
+    <!-- 步骤4: 选配色 -->
+    <div id="section-theme" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">04</span>配色主题</h2>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+      <div id="renderPreviewWrap" style="display:none;">
+        <div class="section-title">
+          <span class="ornament"></span>
+          <h2><span class="num">✦</span>效果图</h2>
+        </div>
+        <div class="card" style="text-align:center;padding:14px;">
+          <div id="renderPreview"></div>
+          <div id="renderNote" style="margin-top:10px;font-size:0.72rem;color:var(--text-light);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤5: 选面料 -->
+    <div id="section-fabric" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">05</span>面料辅料</h2>
+      </div>
+      <div class="toolbar">
+        <label style="font-size:0.78rem;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="showAllFabrics" onchange="renderFabricList()" style="width:auto;">
+          显示全部
+        </label>
+      </div>
+      <div class="fabric-list" id="fabricList"></div>
+    </div>
+
+    <!-- 步骤6: 算用料 -->
+    <div id="section-calc" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">06</span>采购清单</h2>
+      </div>
+      <div class="card-elevated">
+        <div id="materialCalc"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;">
+          <a id="buyFabricBtn" class="btn btn-rose" target="_blank" href="#" style="flex:1;text-decoration:none;text-align:center;">🛒 下单</a>
+          <button class="btn" style="flex:1;" onclick="shareMaterialList()">📤 分享清单</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤7: 看教程 -->
+    <div id="section-tutorial" style="display:none;">
+      <div class="section-title">
+        <span class="ornament"></span>
+        <h2><span class="num">07</span>工艺教程</h2>
+      </div>
+      <div class="tutorial-list" id="tutorialList"></div>
+    </div>
+  </div>
+
+  <!-- ===================== 页面: 宠物档案 ===================== -->
+  <div id="page-pets" style="display:none;">
+    <div class="section-title" style="margin-top:10px;">
+      <span class="ornament"></span>
+      <h2>🐾 我的宠物</h2>
+    </div>
+    <div id="petList"></div>
+    <div style="text-align:center;margin-top:20px;">
+      <button class="btn btn-rose" onclick="openPetEditor()">＋ 添加宠物</button>
+    </div>
+  </div>
+
+  <!-- ===================== 页面: 设置/关于 ===================== -->
+  <div id="page-about" style="display:none;">
+    <div class="section-title" style="margin-top:10px;">
+      <span class="ornament"></span>
+      <h2>关于工作台</h2>
+    </div>
+    <div class="card-elevated">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div class="brand-mark" style="width:64px;height:64px;font-size:32px;margin:0 auto 12px;">🐾</div>
+        <h2 style="font-family:var(--font-serif);">Atelier Mignon</h2>
+        <p style="font-size:0.78rem;color:var(--text-light);">宠物用品制版工作台 · v1.0</p>
+      </div>
+      <div style="font-size:0.85rem;line-height:1.8;color:var(--text-body);">
+        <p>参数化SVG纸样引擎，根据宠物领围/胸围/背长自动生成1:1可打印纸样。</p>
+        <p>包含7种纸样、5个配色主题、面料采购链接、用料计算、工艺教程。</p>
+        <p style="color:var(--text-light);font-size:0.78rem;">面料与教程链接来自淘宝/1688/B站/抖音等公开平台。</p>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--cream-300);">
+        <div style="font-size:0.82rem;color:var(--text-body);margin-bottom:10px;font-weight:600;">数据管理</div>
+        <button class="btn btn-sm" style="width:100%;margin-bottom:8px;" onclick="exportAppData()">📤 导出我的数据</button>
+        <button class="btn btn-sm" style="width:100%;color:var(--danger);" onclick="clearAppData()">🗑️ 清除所有数据</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:100px;"></div>
+</div>
+
+<!-- ===================== 底部Tab栏 ===================== -->
+<div class="bottom-tabs">
+  <div class="tab-item active" onclick="switchTab('studio')">
+    <span class="tab-icon">✂️</span><span>制版</span>
+  </div>
+  <div class="tab-item" onclick="switchTab('pets')">
+    <span class="tab-icon">🐾</span><span>宠物</span>
+  </div>
+  <div class="tab-item" onclick="switchTab('about')">
+    <span class="tab-icon">⚙️</span><span>设置</span>
+  </div>
+</div>
+
+<!-- ===================== 模态弹层容器 ===================== -->
+<div id="modalContainer"></div>
+
+<!-- ===================== 脚本 ===================== -->
+<script src="patterns/engine.js"></script>
+<script src="patterns/themes.js"></script>
+<script src="patterns/calculator.js"></script>
+<script src="data/database.js"></script>
+<script src="app-mobile.js"></script>
+</body>
+</html>
